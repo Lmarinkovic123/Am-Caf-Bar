@@ -35,7 +35,7 @@
   <header class="barra">
     <a class="barra__logo" href="/index.html" aria-label="Amé, ir al inicio"><span class="logo"></span></a>
     <nav class="barra__links" aria-label="Principal">
-      <a href="/menu.html" data-menu-abrir data-track="menu-encabezado">Carta</a>
+      <a class="barra__menu" href="/menu.html" data-track="menu-encabezado">Menú</a>
       <a href="/index.html#cafes">Cafés</a>
       <a href="/index.html#opiniones">Opiniones</a>
       <a href="/index.html#visitanos">Visitanos</a>
@@ -69,21 +69,24 @@
 
   <footer class="pie">
     <div class="ancho pie__grilla">
-      <span class="logo" role="img" aria-label="Amé Specialty Coffee"></span>
+      <div class="pie__marca">
+        <span class="logo" role="img" aria-label="Amé Specialty Coffee"></span>
+        <p class="frase"><span>Ama <i>siempre</i></span> <span>Ríe <i>cada día</i></span> <span>Vive <i>cada momento</i></span></p>
+      </div>
       <div>
         <h2>Dónde</h2>
         <address>Shopping Fidalga, avenida San Martín<br />Tercer Anillo Externo<br />Santa Cruz de la Sierra</address>
       </div>
       <div>
         <h2>Cuándo</h2>
-        <p>Todos los días<br />de 7 a. m. a 11 p. m.</p>
+        <p>Todos los días<br />de 7 a. m. a 11 p. m.</p>
       </div>
       <nav aria-label="Secciones">
         <h2>Secciones</h2>
-      <a href="/menu.html" data-menu-abrir data-track="menu-encabezado">Carta</a>
-      <a href="/index.html#cafes">Cafés</a>
-      <a href="/index.html#opiniones">Opiniones</a>
-      <a href="/index.html#visitanos">Visitanos</a>
+        <a href="/menu.html" data-track="menu-pie">Menú</a>
+        <a href="/index.html#cafes">Cafés</a>
+        <a href="/index.html#opiniones">Opiniones</a>
+        <a href="/index.html#visitanos">Visitanos</a>
       </nav>
       <nav aria-label="Contacto y redes">
         <h2>Contacto</h2>
@@ -94,7 +97,6 @@
     </div>
     <div class="ancho pie__legal">
       <p>© <span data-anio>2026</span> Amé Café &amp; Bar</p>
-      <p class="frase"><span>Ama <i>siempre</i></span> <span>Ríe <i>cada día</i></span> <span>Vive <i>cada momento</i></span></p>
     </div>
   </footer>
 

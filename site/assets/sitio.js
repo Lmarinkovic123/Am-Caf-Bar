@@ -6,13 +6,14 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 const portada = $(".hero--inicio h1 > :first-child");
 if (portada) {
   new IntersectionObserver(([e]) => document.body.classList.toggle("bajado", !e.isIntersecting), {
-    rootMargin: "-90px 0px 200% 0px",
+    rootMargin: "-260px 0px 200% 0px",
   }).observe(portada);
 }
 
 /* ---------- Efectos al aparecer: cada pieza corre una vez (ver "Efectos" en estilos.css) ---------- */
 
-const piezas = $$(".sube, .entra, .barra-cafe__taza, .nota-google, .jornada, .hero--visita");
+const piezas = $$(".sube, .entra, .barra-cafe__taza, .opciones, .nota-google, .jornada, .hero--visita, .pie__marca");
+$$(".opciones label").forEach((l, i) => l.style.setProperty("--n", i));
 if (piezas.length) {
   document.documentElement.classList.add("anima");
   const ver = new IntersectionObserver((lista) => {
@@ -22,7 +23,8 @@ if (piezas.length) {
       target.classList.add("visto");
       ver.unobserve(target);
     }
-  }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+  // En celular y tablet arranca antes de que la pieza entre en pantalla, para no ver el hueco vacío
+  }, matchMedia("(min-width: 1024px)").matches ? { rootMargin: "0px 0px -10% 0px", threshold: 0.12 } : { rootMargin: "0px 0px 15% 0px" });
   piezas.forEach((p) => ver.observe(p));
 }
 
@@ -32,21 +34,23 @@ const ahora = new Date();
 const hora = (ahora.getUTCHours() + 20) % 24 + ahora.getUTCMinutes() / 60;
 const abierto = hora >= 7 && hora < 23;
 $$("[data-estado]").forEach((el) => {
-  el.textContent = abierto ? "Abierto ahora, hasta las 11 p. m." : "Cerrado ahora, abrimos a las 7 a. m.";
+  el.textContent = abierto ? "Abierto ahora, hasta las 11 p.\u00a0m." : "Cerrado ahora, abrimos a las 7 a.\u00a0m.";
   el.classList.toggle("abierto", abierto);
 });
 $$(".jornada").forEach((el) => el.style.setProperty("--dia", abierto ? (hora - 7) / 16 : 0));
 $$("[data-anio]").forEach((el) => (el.textContent = ahora.getFullYear()));
 
-/* ---------- Nuestra carta, en el inicio: abre en lo que corresponde a la hora ---------- */
+/* ---------- Mapa: empieza a cargar tres pantallas antes de llegar, para que ya esté al verlo.
+   Sin JavaScript queda con loading="lazy" y carga igual, solo que más tarde ---------- */
 
-const turnos = $(".turnos");
-if (turnos) {
-  const mostrar = (turno) => $$(".capitulo").forEach((c) => c.classList.toggle("activo", c.dataset.turno === turno));
-  const inicial = hora >= 5 && hora < 12 ? "desayunos" : hora >= 12 && hora < 19 ? "cafe" : "cocteles";
-  turnos.querySelector(`[value=${inicial}]`).checked = true;
-  mostrar(inicial);
-  turnos.addEventListener("change", (e) => mostrar(e.target.value));
+const mapa = $(".mapa");
+if (mapa && "IntersectionObserver" in window) {
+  const cerca = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    mapa.loading = "eager";
+    cerca.disconnect();
+  }, { rootMargin: "300% 0px" });
+  cerca.observe(mapa);
 }
 
 /* ---------- La taza: cada café de la lista la llena con lo que lleva ---------- */
@@ -77,7 +81,7 @@ const VASO = ["M66 20H314L291 278Q290 290 278 290H102Q90 290 89 278Z", "M82 32H2
 const FONDO = 272, ALTO = 214; // interior de la taza, en unidades del SVG
 
 function servir(opcion) {
-  const { receta, ml, frio, precio, nota } = opcion.dataset;
+  const { receta, ml, frio, nota } = opcion.dataset;
   $(".barra-cafe__taza").classList.add("lista");
   const partes = receta.split(",").map((p) => p.split(":"));
   const suma = partes.reduce((s, [, n]) => s + +n, 0);
@@ -105,8 +109,12 @@ function servir(opcion) {
   const nombres = partes.map(([p]) => INGREDIENTES[p]);
   taza.setAttribute("aria-label", `${frio === undefined ? "Taza" : "Vaso"} con ${nombres.map(([n]) => n.toLowerCase()).join(", ")}`);
   $(".receta__nombre").textContent = opcion.nextElementSibling.textContent;
-  $(".receta__precio").textContent = `Bs ${precio}`;
   $(".receta__nota").textContent = nota;
+  // El nombre y la descripción entran de nuevo, apenas
+  const texto = $(".receta > div");
+  texto.classList.remove("cambia");
+  void texto.offsetWidth;
+  texto.classList.add("cambia");
 }
 const opciones = $(".opciones");
 if (opciones) {
@@ -142,7 +150,7 @@ if (opciones) {
   var AMPLIAR = trazo("M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7");
   var REDUCIR = trazo("M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7");
   // La taza del sitio, en línea
-  var TAZA_ICONO = '<svg class="icono-taza" viewBox="0 0 32 26" width="32" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  var TAZA_ICONO = '<svg class="icono-taza" viewBox="-2.5 0 32 26" width="32" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M4 3h19c0 9-3 15-9.500 15S4 12 4 3ZM22.500 5.500c5-1.500 6.500 6-1.500 6.700M6 23.500h15"/></svg>';
 
   document.body.insertAdjacentHTML("beforeend",
@@ -373,18 +381,18 @@ if (opciones) {
 
   // Al bajar más de 200 px, en celular y tablet queda solo el círculo. En compu la pastilla "Menú" sigue entera
   var esCompu = window.matchMedia("(min-width: 1024px)");
+  var eraChico;
   function achicar() {
-    if (!raiz.classList.contains("menu-abierto")) flotante.classList.toggle("es-chico", !esCompu.matches && window.scrollY > 200);
+    if (raiz.classList.contains("menu-abierto")) return;
+    var esChico = !esCompu.matches && window.scrollY > 200;
+    if (esChico === eraChico) return;
+    if (eraChico !== undefined) flotante.classList.add("se-movio");
+    flotante.classList.toggle("es-chico", esChico);
+    eraChico = esChico;
   }
   achicar();
   if (esCompu.addEventListener) esCompu.addEventListener("change", achicar);
-  var eraChico = flotante.classList.contains("es-chico");
-  window.addEventListener("scroll", function () {
-    achicar();
-    var esChico = flotante.classList.contains("es-chico");
-    if (esChico !== eraChico) flotante.classList.add("se-movio");
-    eraChico = esChico;
-  }, { passive: true });
+  window.addEventListener("scroll", achicar, { passive: true });
 
   // Cada 15 segundos la taza se sacude, para recordar que el menú está ahí.
   // No lo hace con el menú abierto ni con la pestaña oculta; con movimiento reducido, el CSS no anima nada

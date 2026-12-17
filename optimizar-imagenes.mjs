@@ -9,29 +9,22 @@ import { join } from 'path';
 const ruta = process.env.PUPPETEER_RUTA || '/Users/luka/Desktop/development/herramientas-web';
 const puppeteer = createRequire(join(ruta, '/'))('puppeteer');
 
-// [origen, nombre, anchos, recorte opcional { x, y, w, h } en px del original]
+// [origen, nombre, anchos, recorte opcional { x, y, w, h } en px del original, desenfoque opcional (fracción del ancho)]
 const FOTOS = [
   ['cafe2.jpg', 'hero-cappuccino', [1639, 900]],
-  ['omellete.jpg', 'desayuno-omelette', [1400, 700]],
-  ['cafe3.jpg', 'cafe-barista', [1200, 700]],
-  ['torta.jpg', 'postre-torta-chocolate', [1400, 700], { x: 420, y: 0, w: 1536, h: 1536 }],
-  ['copa.jpg', 'bar-coctel', [1400, 700]],
-  ['lugar.jpg', 'terraza-ame', [1500, 800]],
+  // La foto del local es de baja calidad: va apenas desenfocada (ronda 8: menos que antes) (el desenfoque queda en el archivo, no cuesta nada al teléfono)
+  ['lugar.jpg', 'terraza-ame', [1000, 600], null, 0.0025],
   ['cafe.jpg', 'dos-cafes', [1080, 700]],
 ];
-// Carta: [sección, origen, recorte apaisado (panel y celular), recorte vertical (pantalla completa)], cada uno { x, y, w, h }
+// Carta: solo secciones con una foto que muestre lo que ofrecen (las demás llevan falta: en carta.js).
+// [sección, origen, recorte apaisado (panel y celular), recorte vertical (pantalla completa)], cada uno { x, y, w, h }
 const r = (x, y, w, h) => ({ x, y, w, h });
 const CARTA = [
   ['cafe', 'cafe3.jpg', r(40, 1010, 1000, 600), r(0, 0, 1365, 1706)],
   ['desayunos', 'omellete.jpg', r(0, 700, 1560, 936), r(300, 0, 1550, 2048)],
   ['empanadas', 'cafe2.jpg', r(700, 670, 939, 563), r(740, 380, 899, 1240)],
-  ['sandwiches', 'omellete.jpg', r(0, 1180, 900, 540), r(0, 900, 820, 1148)],
-  ['ensaladas', 'lugar.jpg', r(500, 900, 1000, 600), r(960, 870, 400, 630)],
-  ['platos', 'lugar.jpg', r(290, 190, 800, 480), r(440, 420, 720, 1080)],
   ['postres', 'torta.jpg', r(440, 400, 1460, 876), r(560, 200, 1180, 1336)],
-  ['bebidas', 'torta.jpg', r(1180, 240, 868, 521), r(1480, 0, 568, 946)],
   ['cocteles', 'copa.jpg', r(300, 380, 1240, 744), r(230, 200, 1300, 1760)],
-  ['cafe-grano', 'cafe3.jpg', r(620, 230, 745, 447), r(620, 60, 745, 1000)],
 ];
 const LOGO = { x: 206, y: 400, w: 668, h: 280 };
 
@@ -41,7 +34,7 @@ try {
   await page.goto(`http://localhost:${process.env.PUERTO || 3000}/site/`, { waitUntil: 'domcontentloaded' });
 
   const exportar = async (salida, opciones) => {
-    const datos = await page.evaluate(async ({ origen, ancho, alto, r, tipo, calidad, modo }) => {
+    const datos = await page.evaluate(async ({ origen, ancho, alto, r, tipo, calidad, modo, desenfoque }) => {
       const img = new Image();
       img.src = `/Images/${origen}`;
       await img.decode();
@@ -64,6 +57,11 @@ try {
         g.beginPath();
         g.moveTo(31 * k, 0); g.lineTo(60 * k, 0); g.lineTo(41 * k, 13 * k * 0.9); g.lineTo(18 * k, 13 * k * 0.9);
         g.fill();
+      } else if (desenfoque) {
+        // Se dibuja un poco más grande para que el borde no se aclare con el desenfoque
+        const d = Math.ceil(ancho * desenfoque), m = d * 3;
+        g.filter = `blur(${d}px)`;
+        g.drawImage(img, c.x, c.y, c.w, c.h, -m, -m, lienzo.width + 2 * m, lienzo.height + 2 * m);
       } else {
         g.drawImage(img, c.x, c.y, c.w, c.h, 0, 0, lienzo.width, lienzo.height);
       }
@@ -83,8 +81,8 @@ try {
     console.log(salida, `${Math.round(bytes.length / 1024)} KB`);
   };
 
-  for (const [origen, nombre, anchos, r] of FOTOS) {
-    for (const ancho of anchos) await exportar(`${nombre}-${ancho}.webp`, { origen, ancho, r });
+  for (const [origen, nombre, anchos, r, desenfoque] of FOTOS) {
+    for (const ancho of anchos) await exportar(`${nombre}-${ancho}.webp`, { origen, ancho, r, desenfoque, calidad: desenfoque ? 0.72 : 0.8 });
   }
   for (const [id, origen, apaisada, vertical] of CARTA) {
     await exportar(`menu-${id}.webp`, { origen, ancho: Math.min(900, apaisada.w), r: apaisada });

@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Amé Café &amp; Bar | Café de especialidad en Santa Cruz de la Sierra</title>
-  <meta name="description" content="Café de especialidad, desayunos, platos, postres y cócteles en el Shopping Fidalga, avenida San Martín, Santa Cruz de la Sierra. Todos los días de 7 a. m. a 11 p. m." />
+  <meta name="description" content="Café de especialidad, desayunos, platos, postres y cócteles en el Shopping Fidalga, avenida San Martín, Santa Cruz de la Sierra. Todos los días de 7 a. m. a 11 p. m." />
   <meta name="theme-color" content="#1b100a" />
   <link rel="canonical" href="https://ame-cafe-bar.vercel.app/" />
   <link rel="icon" type="image/png" href="assets/img/icono-180.png" />
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="es_BO" />
   <meta property="og:site_name" content="Amé Café &amp; Bar" />
   <meta property="og:title" content="Amé Café &amp; Bar | Café de especialidad en Santa Cruz de la Sierra" />
-  <meta property="og:description" content="Café de especialidad, desayunos, platos, postres y cócteles en el Shopping Fidalga, avenida San Martín, Santa Cruz de la Sierra. Todos los días de 7 a. m. a 11 p. m." />
+  <meta property="og:description" content="Café de especialidad, desayunos, platos, postres y cócteles en el Shopping Fidalga, avenida San Martín, Santa Cruz de la Sierra. Todos los días de 7 a. m. a 11 p. m." />
   <meta property="og:url" content="https://ame-cafe-bar.vercel.app/" />
   <meta property="og:image" content="https://ame-cafe-bar.vercel.app/assets/img/compartir.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -23,6 +23,9 @@
   <link rel="preload" href="assets/fuentes/sofia-sans-extra-condensed.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fuentes/besley.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fuentes/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="dns-prefetch" href="https://www.google.com" />
+  <link rel="dns-prefetch" href="https://maps.gstatic.com" />
+  <link rel="dns-prefetch" href="https://maps.googleapis.com" />
   <link rel="stylesheet" href="assets/estilos.css" />
   <script>document.documentElement.classList.add("js")</script>
   <script src="assets/sitio.js" defer></script>
@@ -60,7 +63,7 @@
   <header class="barra">
     <a class="barra__logo" href="#contenido" aria-label="Amé, ir al inicio"><span class="logo"></span></a>
     <nav class="barra__links" aria-label="Principal">
-      <a href="menu.html" data-menu-abrir data-track="menu-encabezado">Carta</a>
+      <a class="barra__menu" href="menu.html" data-track="menu-encabezado">Menú</a>
       <a href="#cafes">Cafés</a>
       <a href="#opiniones">Opiniones</a>
       <a href="#visitanos">Visitanos</a>
@@ -83,81 +86,10 @@
           <a class="boton boton--linea" href="#visitanos">Cómo llegar</a>
         </div>
         <div class="hero__datos">
-          <p class="estado" data-estado>Todos los días, de 7 a. m. a 11 p. m.</p>
+          <p class="estado" data-estado>Todos los días, de 7 a. m. a 11 p. m.</p>
           <a href="#opiniones"><b>4,4</b> en Google, 305 opiniones</a>
         </div>
       </div>
-    </section>
-
-    <section class="dia" id="carta">
-      <div class="ancho dia__cabeza">
-        <h2 class="titulo"><span class="sube"><span>Nuestra carta</span></span></h2>
-        <fieldset class="turnos">
-          <legend class="oculto">Elegí una categoría</legend>
-          <label><input type="radio" name="turno" value="cafe" checked /><span>Café</span></label>
-          <label><input type="radio" name="turno" value="desayunos" /><span>Desayunos</span></label>
-          <label><input type="radio" name="turno" value="postres" /><span>Postres</span></label>
-          <label><input type="radio" name="turno" value="cocteles" /><span>Cócteles</span></label>
-        </fieldset>
-      </div>
-      <div class="entra"><div class="entra__marco paneles">
-      <article class="capitulo capitulo--cafe" data-turno="cafe">
-        <div class="capitulo__foto"><img src="assets/img/cafe-barista-700.webp" srcset="assets/img/cafe-barista-700.webp 700w, assets/img/cafe-barista-1200.webp 1200w" sizes="(min-width: 1024px) 50vw, 100vw" width="1200" height="1500" loading="lazy" decoding="async" alt="Barista de Amé sirviendo leche texturizada sobre un café" /></div>
-        <div class="capitulo__texto">
-          <h3 class="titulo">Café</h3>
-          <p class="capitulo__intro">Café de especialidad, caliente o frío, y métodos filtrados como el V60.</p>
-          <ul class="platos">
-            <li><b>Capuccino</b><span>Bs 28</span></li>
-            <li><b>Latte</b><span>Bs 28</span></li>
-            <li><b>Flat white</b><span>Bs 30</span></li>
-            <li><b>Framé Amé</b><span>Bs 44</span></li>
-          </ul>
-          <a class="boton boton--panel" href="menu.html#cafe" data-menu-abrir="cafe" data-track="menu-cafe">Ver todos los cafés</a>
-        </div>
-      </article>
-      <article class="capitulo capitulo--desayunos" data-turno="desayunos">
-        <div class="capitulo__foto"><img src="assets/img/desayuno-omelette-700.webp" srcset="assets/img/desayuno-omelette-700.webp 700w, assets/img/desayuno-omelette-1400.webp 1400w" sizes="(min-width: 1024px) 50vw, 100vw" width="1400" height="1400" loading="lazy" decoding="async" alt="Omelette con jamón y queso junto a una taza de Amé y un jugo de naranja" /></div>
-        <div class="capitulo__texto">
-          <h3 class="titulo">Desayunos</h3>
-          <p class="capitulo__intro">Omelettes, huevos, waffles, panqueques y desayunos completos.</p>
-          <ul class="platos">
-            <li><b>Desayuno americano</b><span>Bs 69</span></li>
-            <li><b>Omelette Amé</b><span>Bs 46</span></li>
-            <li><b>Huevos benedictinos</b><span>Bs 52</span></li>
-            <li><b>Waffle del chef</b><span>Bs 35</span></li>
-          </ul>
-          <a class="boton boton--panel" href="menu.html#desayunos" data-menu-abrir="desayunos" data-track="menu-desayunos">Ver los desayunos</a>
-        </div>
-      </article>
-      <article class="capitulo capitulo--postres" data-turno="postres">
-        <div class="capitulo__foto"><img src="assets/img/postre-torta-chocolate-700.webp" srcset="assets/img/postre-torta-chocolate-700.webp 700w, assets/img/postre-torta-chocolate-1400.webp 1400w" sizes="(min-width: 1024px) 50vw, 100vw" width="1400" height="1400" loading="lazy" decoding="async" alt="Porción de torta de chocolate con relleno, junto a un bowl de frutas" /></div>
-        <div class="capitulo__texto">
-          <h3 class="titulo">Postres</h3>
-          <p class="capitulo__intro">Tortas, tartas y helados. El brownie con helado es la especialidad de la casa.</p>
-          <ul class="platos">
-            <li><b>Brownie con helado</b><span>Bs 44</span></li>
-            <li><b>Torta de chocolate</b><span>Bs 33</span></li>
-            <li><b>Tarta de queso</b><span>Bs 35</span></li>
-            <li><b>Pie de limón</b><span>Bs 27</span></li>
-          </ul>
-          <a class="boton boton--panel" href="menu.html#postres" data-menu-abrir="postres" data-track="menu-postres">Ver los postres</a>
-        </div>
-      </article>
-      <article class="capitulo capitulo--cocteles" data-turno="cocteles">
-        <div class="capitulo__foto"><img src="assets/img/bar-coctel-700.webp" srcset="assets/img/bar-coctel-700.webp 700w, assets/img/bar-coctel-1400.webp 1400w" sizes="(min-width: 1024px) 50vw, 100vw" width="1400" height="1749" loading="lazy" decoding="async" alt="Cóctel con hielo y una rodaja de naranja sobre la barra" /></div>
-        <div class="capitulo__texto">
-          <h3 class="titulo">Cócteles</h3>
-          <p class="capitulo__intro">Cócteles clásicos y de la casa, vinos y opciones sin alcohol.</p>
-          <ul class="platos">
-            <li><b>Gin tonic</b><span>Bs 60</span></li>
-            <li><b>Mojito</b><span>Bs 50</span></li>
-            <li><b>Amé Travieso</b><span>Bs 65</span></li>
-            <li><b>Mimosa</b><span>Bs 50</span></li>
-          </ul>
-          <a class="boton boton--panel" href="menu.html#cocteles" data-menu-abrir="cocteles" data-track="menu-cocteles">Ver los cócteles</a>
-        </div>
-      </article>
-      </div></div>
     </section>
 
     <section class="barra-cafe" id="cafes">
@@ -168,18 +100,18 @@
         </div>
         <fieldset class="opciones">
           <legend class="oculto">Elegí un café</legend>
-          <label><input type="radio" name="cafe" data-receta="espresso:1" data-ml="30" data-precio="17" data-nota="Espresso, 30 ml" /><span>Espresso</span></label>
-          <label><input type="radio" name="cafe" data-receta="espresso:1.2,espuma:1" data-ml="42" data-precio="19" data-nota="Espresso y espuma, 30 ml" /><span>Macchiato</span></label>
-          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:1" data-ml="75" data-precio="21" data-nota="Espresso y leche, 60 ml" /><span>Espresso cortado</span></label>
-          <label><input type="radio" name="cafe" data-receta="espresso:1,agua:2" data-ml="150" data-precio="22" data-nota="Espresso (40 ml) y agua caliente" /><span>Café americano</span></label>
-          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:1.2,espuma:1" data-ml="230" data-precio="28" data-nota="Espresso, leche y espuma, 230 ml" checked /><span>Capuccino</span></label>
-          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:1.5" data-ml="180" data-precio="30" data-nota="Doble espresso y leche texturizada" /><span>Flat white</span></label>
-          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:3" data-ml="300" data-precio="28" data-nota="Espresso y leche texturizada, 300 ml" /><span>Latte</span></label>
-          <label><input type="radio" name="cafe" data-receta="chocolate:.8,espresso:1,leche:1.6" data-ml="190" data-precio="32" data-nota="Espresso, leche texturizada y jarabe de chocolate, 180 ml" /><span>Café mocca</span></label>
-          <label><input type="radio" name="cafe" data-receta="whisky:.9,espresso:1,agua:1,crema:.9" data-ml="210" data-precio="45" data-nota="Whisky, espresso, agua y crema" /><span>Café irlandés</span></label>
-          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:1.8,hielo:1" data-ml="280" data-precio="30" data-nota="Espresso, hielo y leche fría" data-frio /><span>Latte frío</span></label>
-          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:1,hielo:1,crema:1" data-ml="300" data-precio="35" data-nota="Espresso, leche, hielo picado y crema" data-frio /><span>Framé</span></label>
-          <label><input type="radio" name="cafe" data-receta="vainillahelado:1.4,espresso:1" data-ml="170" data-precio="28" data-nota="Helado de vainilla y espresso" data-frio /><span>Café affogato</span></label>
+          <label><input type="radio" name="cafe" data-receta="espresso:1" data-ml="30" data-nota="Espresso, 30 ml" /><span>Espresso</span></label>
+          <label><input type="radio" name="cafe" data-receta="espresso:1.2,espuma:1" data-ml="42" data-nota="Espresso y espuma, 30 ml" /><span>Macchiato</span></label>
+          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:1" data-ml="75" data-nota="Espresso y leche, 60 ml" /><span>Espresso cortado</span></label>
+          <label><input type="radio" name="cafe" data-receta="espresso:1,agua:2" data-ml="150" data-nota="Espresso (40 ml) y agua caliente" /><span>Café americano</span></label>
+          <label class="primero"><input type="radio" name="cafe" data-receta="espresso:1,leche:1.2,espuma:1" data-ml="230" data-nota="Espresso, leche y espuma, 230 ml" checked /><span>Capuccino</span></label>
+          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:1.5" data-ml="180" data-nota="Doble espresso y leche texturizada" /><span>Flat white</span></label>
+          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:3" data-ml="300" data-nota="Espresso y leche texturizada, 300 ml" /><span>Latte</span></label>
+          <label><input type="radio" name="cafe" data-receta="chocolate:.8,espresso:1,leche:1.6" data-ml="190" data-nota="Espresso, leche texturizada y jarabe de chocolate, 180 ml" /><span>Café mocca</span></label>
+          <label><input type="radio" name="cafe" data-receta="whisky:.9,espresso:1,agua:1,crema:.9" data-ml="210" data-nota="Whisky, espresso, agua y crema" /><span>Café irlandés</span></label>
+          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:1.8,hielo:1" data-ml="280" data-nota="Espresso, hielo y leche fría" data-frio /><span>Latte frío</span></label>
+          <label><input type="radio" name="cafe" data-receta="espresso:1,leche:1,hielo:1,crema:1" data-ml="300" data-nota="Espresso, leche, hielo picado y crema" data-frio /><span>Framé</span></label>
+          <label><input type="radio" name="cafe" data-receta="vainillahelado:1.4,espresso:1" data-ml="170" data-nota="Helado de vainilla y espresso" data-frio /><span>Café affogato</span></label>
         </fieldset>
         <div class="barra-cafe__taza">
           <svg class="taza" viewBox="0 0 420 330" role="img" aria-label="Taza con espresso, leche, espuma">
@@ -205,7 +137,6 @@
         <div class="receta">
           <div aria-live="polite">
             <p class="receta__nombre">Capuccino</p>
-            <p class="receta__precio">Bs 28</p>
             <p class="receta__nota">Espresso, leche y espuma, 230 ml</p>
           </div>
           <p class="receta__aviso">Proporciones ilustrativas.</p>
@@ -233,7 +164,7 @@
               </svg>
               <span class="bolsa__etiqueta"><span class="logo"></span><b>Soñar</b><small>Manzana, uva y piña</small></span>
             </span>
-            <h3>Soñar</h3><p>Bs 100</p>
+            <h3>Soñar</h3>
           </div></li>
           <li class="entra"><div class="entra__marco">
             <span class="bolsa bolsa--reir" aria-hidden="true">
@@ -246,7 +177,7 @@
               </svg>
               <span class="bolsa__etiqueta"><span class="logo"></span><b>Reír</b><small>Jazmín, té verde y frutilla</small></span>
             </span>
-            <h3>Reír</h3><p>Bs 100</p>
+            <h3>Reír</h3>
           </div></li>
           <li class="entra"><div class="entra__marco">
             <span class="bolsa bolsa--amar" aria-hidden="true">
@@ -259,7 +190,7 @@
               </svg>
               <span class="bolsa__etiqueta"><span class="logo"></span><b>Amar</b><small>Chocolate, caramelo y avellana</small></span>
             </span>
-            <h3>Amar</h3><p>Bs 117</p>
+            <h3>Amar</h3>
           </div></li>
           <li class="entra"><div class="entra__marco">
             <span class="bolsa bolsa--geisha" aria-hidden="true">
@@ -272,7 +203,7 @@
               </svg>
               <span class="bolsa__etiqueta"><span class="logo"></span><b>Geisha</b><small>250 gramos</small></span>
             </span>
-            <h3>Geisha</h3><p>Bs 176</p>
+            <h3>Geisha</h3>
           </div></li>
         </ul>
       </div>
@@ -294,7 +225,7 @@
     </section>
 
     <section class="hero hero--visita" id="visitanos">
-      <div class="hero__foto"><img src="assets/img/terraza-ame-800.webp" srcset="assets/img/terraza-ame-800.webp 800w, assets/img/terraza-ame-1500.webp 1500w" sizes="100vw" width="1500" height="1500" loading="lazy" decoding="async" alt="Mesas con gente en la galería de Amé, dentro del Shopping Fidalga" /></div>
+      <div class="hero__foto"><img src="assets/img/terraza-ame-600.webp" srcset="assets/img/terraza-ame-600.webp 600w, assets/img/terraza-ame-1000.webp 1000w" sizes="100vw" width="1000" height="1000" loading="lazy" decoding="async" alt="Mesas con gente en la galería de Amé, dentro del Shopping Fidalga" /></div>
       <div class="hero__texto">
         <h2 class="lema"><span class="sube"><span>Nos vemos</span></span> <span class="sube"><span><i>en el</i></span></span> <span class="sube"><span>Fidalga</span></span></h2>
         <p>Shopping Fidalga, avenida San Martín y Tercer Anillo Externo</p>
@@ -302,7 +233,7 @@
           <a class="boton boton--crema" href="https://www.google.com/maps/place/Am%C3%A9+Caf%C3%A9+%26+Bar/@-17.7603669,-63.1984982,17z/data=!4m6!3m5!1s0x93f1e7f419b7dde9:0xae69fa775998f495!8m2!3d-17.7603669!4d-63.1984982!16s%2Fg%2F11gfdt83gz" target="_blank" rel="noopener" data-track="google-maps">Abrir en Maps</a>
           <a class="boton boton--linea" href="https://wa.me/59175026695" target="_blank" rel="noopener" data-track="whatsapp-visita-hero">Escribinos</a>
         </div>
-        <div class="hero__datos"><p class="estado" data-estado>Todos los días, de 7 a. m. a 11 p. m.</p></div>
+        <div class="hero__datos"><p class="estado" data-estado>Todos los días, de 7 a. m. a 11 p. m.</p></div>
       </div>
     </section>
 
@@ -312,16 +243,16 @@
           <h2 class="titulo"><span class="sube"><span>Estamos acá</span></span></h2>
           <dl>
             <div><dt>Dirección</dt><dd>Shopping Fidalga, avenida San Martín y Tercer Anillo Externo, Santa Cruz de la Sierra</dd></div>
-            <div><dt>Horario</dt><dd>Todos los días, de 7 a. m. a 11 p. m.</dd></div>
+            <div><dt>Horario</dt><dd>Todos los días, de 7 a. m. a 11 p. m.</dd></div>
             <div><dt>WhatsApp</dt><dd><a href="https://wa.me/59175026695" target="_blank" rel="noopener" data-track="whatsapp-visita">+591 75026695</a></dd></div>
           </dl>
-          <p class="estado" data-estado>Todos los días, de 7 a. m. a 11 p. m.</p>
+          <p class="estado" data-estado>Todos los días, de 7 a. m. a 11 p. m.</p>
           <div class="jornada" aria-hidden="true">
             <div class="jornada__linea"><span class="jornada__ahora"></span></div>
-            <span>7 a. m.</span><span>3 p. m.</span><span>11 p. m.</span>
+            <span>7 a. m.</span><span>3 p. m.</span><span>11 p. m.</span>
           </div>
         </div>
-        <div class="entra"><div class="entra__marco"><iframe class="mapa" title="Mapa de Amé Café &amp; Bar en el Shopping Fidalga" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Am%C3%A9+Caf%C3%A9+%26+Bar,+Shopping+Fidalga,+Santa+Cruz+de+la+Sierra&amp;ll=-17.7603669,-63.1984982&amp;z=16&amp;hl=es&amp;output=embed"></iframe></div></div>
+        <div class="mapa-marco"><iframe class="mapa" title="Mapa de Amé Café &amp; Bar en el Shopping Fidalga" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Am%C3%A9+Caf%C3%A9+%26+Bar,+Shopping+Fidalga,+Santa+Cruz+de+la+Sierra&amp;ll=-17.7603669,-63.1984982&amp;z=16&amp;hl=es&amp;output=embed"></iframe></div>
       </div>
     </section>
 
@@ -339,21 +270,24 @@
 
   <footer class="pie">
     <div class="ancho pie__grilla">
-      <span class="logo" role="img" aria-label="Amé Specialty Coffee"></span>
+      <div class="pie__marca">
+        <span class="logo" role="img" aria-label="Amé Specialty Coffee"></span>
+        <p class="frase"><span>Ama <i>siempre</i></span> <span>Ríe <i>cada día</i></span> <span>Vive <i>cada momento</i></span></p>
+      </div>
       <div>
         <h2>Dónde</h2>
         <address>Shopping Fidalga, avenida San Martín<br />Tercer Anillo Externo<br />Santa Cruz de la Sierra</address>
       </div>
       <div>
         <h2>Cuándo</h2>
-        <p>Todos los días<br />de 7 a. m. a 11 p. m.</p>
+        <p>Todos los días<br />de 7 a. m. a 11 p. m.</p>
       </div>
       <nav aria-label="Secciones">
         <h2>Secciones</h2>
-      <a href="menu.html" data-menu-abrir data-track="menu-encabezado">Carta</a>
-      <a href="#cafes">Cafés</a>
-      <a href="#opiniones">Opiniones</a>
-      <a href="#visitanos">Visitanos</a>
+        <a href="menu.html" data-track="menu-pie">Menú</a>
+        <a href="#cafes">Cafés</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#visitanos">Visitanos</a>
       </nav>
       <nav aria-label="Contacto y redes">
         <h2>Contacto</h2>
@@ -364,7 +298,6 @@
     </div>
     <div class="ancho pie__legal">
       <p>© <span data-anio>2026</span> Amé Café &amp; Bar</p>
-      <p class="frase"><span>Ama <i>siempre</i></span> <span>Ríe <i>cada día</i></span> <span>Vive <i>cada momento</i></span></p>
     </div>
   </footer>
 
