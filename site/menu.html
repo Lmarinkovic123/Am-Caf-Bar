@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Carta | Amé Café &amp; Bar</title>
+<meta name="description" content="La carta de Amé Café &amp; Bar con precios: café de especialidad, desayunos, platos, postres, bebidas y cócteles.">
+<link rel="icon" type="image/png" href="assets/img/icono-180.png">
+<!-- Copia de la carta de Panpino con la marca de Amé. Productos y precios: assets/carta.js -->
+<style>
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url("assets/fuentes/sofia-sans-extra-condensed.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Besley";src:url("assets/fuentes/besley.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("assets/fuentes/hanken-grotesk.woff2") format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --marino:#27170f;--marino-hondo:#1b100a;--naranja:#d99b55;--naranja-claro:#e9b676;--naranja-horno:#8a4523;
+  --crema:#f1e7da;--papel:#fdfaf4;--durazno:#e9b676;--tinta:#1b100a;--grafito:#6a5548;--linea:rgb(58 34 23 / .16);
+  --f-titulo:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;--f-acento:"Besley",Georgia,serif;--f-texto:"Hanken Grotesk",system-ui,sans-serif;
+  --r-md:.875rem;--r-lg:1.5rem;
+  --sombra-elevada:0 1px 2px rgb(58 34 23 / .08),0 12px 28px -14px rgb(27 16 10 / .3),0 32px 60px -36px rgb(27 16 10 / .4);
+  --sombra-boton:inset 0 1px 0 rgb(255 255 255 / .35),0 6px 14px -6px rgb(217 155 85 / .6),0 18px 36px -20px rgb(27 16 10 / .55);
+  --suave:cubic-bezier(.22,1,.36,1);--resorte:cubic-bezier(.34,1.56,.64,1);
+  --alto-barra:3.25rem;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overscroll-behavior:contain;overscroll-behavior-x:none;overflow-x:clip;scroll-padding-top:calc(var(--alto-barra) + .875rem)} /* dentro del panel: el scroll del menú no arrastra la página de atrás */
+body{margin:0;overflow-x:clip;background:var(--crema);color:var(--tinta);font-family:var(--f-texto);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--marino);outline-offset:2px;border-radius:4px}
+.acento{font-family:var(--f-acento);font-style:italic;font-weight:500;font-size:.62em;letter-spacing:-.03em;text-transform:none}
+.ancho{width:100%;max-width:72rem;margin-inline:auto;padding-inline:max(.875rem,env(safe-area-inset-left,0px)) max(.875rem,env(safe-area-inset-right,0px))}
+
+/* Cabecera: el azul más hondo, para separarla del resto; sigue a la barra del panel, que es del mismo tono */
+.top{background:var(--marino-hondo);color:#fff}
+.top .ancho{display:grid;justify-items:center;gap:.625rem;padding-block:.25rem 1.5rem;text-align:center}
+.top img{width:8rem;height:auto}
+.top h1{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:clamp(2.75rem,2.3rem + 2vw,4rem);line-height:1;letter-spacing:-.012em}
+.top .acento{color:var(--naranja-claro)}
+
+/* Categorías */
+.cats{position:sticky;top:0;z-index:9;background:var(--durazno);box-shadow:0 12px 24px -16px rgb(27 16 10 / .8)}
+.cats .ancho{display:flex;align-items:center;justify-content:safe center;gap:.125rem;height:var(--alto-barra);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.cats .ancho::-webkit-scrollbar{display:none}
+.cats a{position:relative;isolation:isolate;flex:0 0 auto;padding:.5rem .8125rem;border-radius:999px;color:var(--marino-hondo);font-weight:600;font-size:.875rem;line-height:1.2;text-decoration:none;white-space:nowrap;transition:transform .3s var(--resorte)}
+.cats a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--marino);opacity:0;transition:opacity .1s linear}
+.cats a::after{content:"";position:absolute;inset:0;z-index:-2;border-radius:inherit;box-shadow:0 2px 4px rgb(27 16 10 / .3),0 8px 16px -6px rgb(27 16 10 / .55);opacity:0;transition:opacity .2s var(--suave)}
+.cats a.on{color:var(--crema)}
+.cats a.on::before{opacity:1}
+@media (hover:hover){
+  .cats a:hover{transform:translateY(-2px) scale(1.07)}
+  .cats a:hover::before{opacity:.1}
+  .cats a.on:hover::before{opacity:1}
+  .cats a:hover::after{opacity:1}
+}
+.cats a:active{transform:scale(.96)}
+.cats a:focus-visible{outline:2px solid var(--marino-hondo);outline-offset:2px;border-radius:999px}
+
+/* Secciones: cada una es una tarjeta con su foto arriba */
+main{display:grid;gap:1.25rem;padding-block:1.25rem 2rem}
+.sec{scroll-margin-top:calc(var(--alto-barra) + .875rem);overflow:clip;border-radius:var(--r-lg);background:var(--papel);box-shadow:var(--sombra-elevada)}
+.sec__foto{position:relative;isolation:isolate;aspect-ratio:16/10;overflow:hidden;background:var(--marino-hondo)}
+.sec__fijo{position:absolute;inset:0;overflow:hidden}
+.sec__foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.sec__fijo::before,.sec__fijo::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.sec__fijo::before{background:var(--durazno);mix-blend-mode:multiply;opacity:.18}
+.sec__fijo::after{background:linear-gradient(to top,rgb(27 16 10 / .86),rgb(27 16 10 / .42) 34%,transparent 62%)}
+.sec__titulos{position:absolute;left:1.25rem;right:1.25rem;bottom:1rem;z-index:2;display:grid;gap:.125rem}
+.sec h2{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:clamp(2.375rem,2rem + 1.8vw,3.25rem);line-height:1.05;letter-spacing:-.01em;color:#fff;text-wrap:balance}
+.sec h2 .acento{color:var(--naranja-claro)}
+.sec__sub{color:var(--crema);font-size:.9375rem;font-weight:500}
+.sec__cuerpo{padding:.25rem 1.25rem .75rem}
+
+/* Filas */
+.fila{padding:.8125rem 0;border-bottom:1px solid var(--linea)}
+.fila:last-child,.fila:has(+ .grupo){border-bottom:0}
+.grupo{padding:1.25rem 0 .125rem;color:var(--naranja-horno);font-family:var(--f-acento);font-style:italic;font-weight:500;font-size:1.1875rem;line-height:1.2}
+.grupo:first-child{padding-top:.75rem}
+.fl-top{display:flex;align-items:baseline;gap:.5rem}
+.fl-top h3{font-weight:600;font-size:1rem;line-height:1.35;color:var(--tinta)}
+.fl-top h3 .t{margin-left:.125rem;color:var(--naranja-horno)}
+.gui{flex:1;min-width:.75rem;border-bottom:1px dotted rgb(58 34 23 / .32);transform:translateY(-.25rem)}
+.precio{font-weight:700;color:var(--marino);font-variant-numeric:tabular-nums;white-space:nowrap}
+.precio i{margin-inline:.2em;font-style:normal;font-weight:400;color:var(--naranja-horno)}
+.nuevo{align-self:center;flex:none;padding:0 .4375rem;border-radius:.375rem;background:var(--durazno);color:var(--naranja-horno);font-size:.75rem;font-weight:600;line-height:1.6}
+.desc{margin-top:.1875rem;max-width:58ch;color:var(--grafito);font-size:.9063rem;line-height:1.5;text-wrap:pretty}
+.nota{padding:.625rem 0 .375rem;border-top:1px solid var(--linea);color:var(--grafito);font-size:.875rem}
+.nota b{color:var(--naranja-horno)}
+
+/* Pie */
+.pie{display:grid;justify-items:center;gap:.625rem;padding:0 1rem calc(2rem + env(safe-area-inset-bottom,0px));text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.5rem;border-radius:var(--r-md);background:var(--naranja);box-shadow:var(--sombra-boton);color:var(--tinta);font-weight:600;line-height:1.15;text-decoration:none;transition:transform .35s var(--resorte)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{border-radius:var(--r-md)}
+
+.ambiente,.sec__rotulo{display:none}
+
+/* Celular y panel chico: la cabecera y las tarjetas se aprietan para que la carta aparezca enseguida */
+@media (max-width:39.99em){
+  .top .ancho{display:flex;align-items:center;justify-content:center;gap:.75rem;padding-block:0 .75rem}
+  .top img{width:5.5rem}
+  .top h1{font-size:2.5rem}
+  main{gap:.875rem;padding-block:.875rem 1.25rem}
+  .sec__foto{aspect-ratio:16/8}
+  .sec__titulos{left:1rem;right:1rem;bottom:.75rem}
+  .sec h2{font-size:2.125rem}
+  .sec__sub{font-size:.875rem}
+  .sec__cuerpo{padding:.125rem 1rem .375rem}
+  .fila{padding:.625rem 0}
+  .desc{margin-top:.125rem;font-size:.875rem;line-height:1.4}
+  .pie{padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))}
+}
+
+/* Tablet: mismas tarjetas, con la foto más apaisada */
+@media (min-width:48em){
+  main{gap:1.75rem;padding-block:1.75rem 2.5rem}
+  .sec__foto{aspect-ratio:16/8}
+}
+
+/* Pantalla completa: nada de tarjetas. Media pantalla de foto, de arriba abajo.
+   Cada .sec__foto recorta (clip-path) a su .sec__fijo, que está fijo a la ventana: al bajar, la foto siguiente
+   entra barriendo a la anterior justo a la altura donde empieza su lista. A la derecha, el azul oficial.
+   Las fotos son verticales: a pantalla entera se verían agrandadas. */
+@media (min-width:56em){
+  :root{--escena:46vw;--alto-pie:10rem;--alto-entrada:clamp(14rem,36vh,22rem);--margen-titulo:clamp(1.75rem,5.5vh,3.25rem);--crema-suave:rgb(253 250 244 / .74)}
+  html{scroll-padding-top:0}
+  body{background:var(--marino);color:var(--crema)}
+
+  /* Fondo: el azul oficial del logo. Se oscurece apenas hacia los bordes, con su propio tono hondo, y lleva un grano muy fino */
+  .ambiente{display:block;position:fixed;inset:0;z-index:-1;background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .025 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(70% 60% at 100% 100%,rgb(27 16 10 / .55),transparent 72%),
+    radial-gradient(60% 50% at 100% 0,rgb(27 16 10 / .35),transparent 70%),
+    var(--marino)}
+
+  /* Entrada */
+  .top .ancho{max-width:none;display:flex;align-items:center;justify-content:center;gap:clamp(1.25rem,2.5vw,2.5rem);min-height:var(--alto-entrada);padding-block:2rem}
+  .top img{width:clamp(9rem,15vw,15rem)}
+  .top h1{font-size:clamp(5rem,9vw,9.5rem);line-height:.9}
+
+  /* Categorías: solo sobre la columna de la lista. No ocupan lugar: la foto empieza a su misma altura */
+  .cats{margin-left:var(--escena);margin-bottom:calc(var(--alto-barra) * -1);box-shadow:0 12px 24px -16px rgb(27 16 10 / .8)}
+  .cats .ancho{max-width:none;justify-content:flex-start;padding-inline:clamp(1rem,2vw,2rem) 7.5rem;-webkit-mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 7.5rem),transparent calc(100% - 6.5rem));mask-image:linear-gradient(to right,transparent,#000 14px,#000 calc(100% - 7.5rem),transparent calc(100% - 6.5rem))}
+  .cats a{padding-inline:.6875rem}
+
+  main.ancho{display:block;max-width:none;padding:0}
+  /* Cada sección mide lo que pide su lista, con un mínimo para que la foto tenga presencia.
+     La entrada y Masa madre ocupan juntas una pantalla exacta, y su botón vuelve al principio */
+  .sec{display:grid;grid-template-columns:var(--escena) minmax(0,1fr);min-height:78vh;min-height:78svh;overflow:visible;border-radius:0;background:none;box-shadow:none;scroll-margin-top:0}
+  .sec:first-child{min-height:calc(100vh - var(--alto-entrada));min-height:calc(100svh - var(--alto-entrada));scroll-margin-top:100vh}
+  .sec__foto{display:flex;align-items:flex-end;aspect-ratio:auto;overflow:visible;background:none;clip-path:inset(0)}
+  .sec:last-child .sec__foto{margin-bottom:calc(var(--alto-pie) * -1)} /* la foto sigue detrás del pie */
+  .sec__fijo{position:fixed;inset:0 auto 0 0;width:var(--escena);background:var(--marino-hondo)}
+  .sec__foto img{height:122%;object-position:var(--pos-g,50% 50%);transform-origin:50% 50%;will-change:transform}
+  .sec__fijo::after{background:
+    linear-gradient(to top,rgb(27 16 10 / .9),rgb(27 16 10 / .46) 30%,transparent 56%),
+    linear-gradient(to bottom,rgb(27 16 10 / .28),transparent 16%)}
+  /* El título acompaña a su foto: se queda abajo de la pantalla mientras la sección la cubre, y sube con ella al terminar */
+  .sec__titulos{position:sticky;left:auto;right:auto;bottom:var(--margen-titulo);width:100%;margin:0 clamp(1.75rem,3vw,3.25rem) var(--margen-titulo);gap:.5rem}
+  .sec__titulos::before{content:"";position:absolute;inset:-6rem -3.25rem calc(var(--margen-titulo) * -1);z-index:-1;background:linear-gradient(to top,rgb(27 16 10 / .78),transparent);pointer-events:none}
+  .sec h2{font-size:clamp(3.75rem,6.6vw,7.5rem);line-height:.9}
+  .sec__sub{font-size:1.0625rem}
+
+  /* La lista */
+  .sec__cuerpo{display:grid;align-content:center;padding:calc(var(--alto-barra) + 1.5rem) clamp(2rem,6vw,6.5rem) 2rem}
+  .sec__rotulo{display:block;width:100%;max-width:36rem;margin-bottom:.5rem;font-family:var(--f-titulo);text-transform:uppercase;font-weight:800;font-size:clamp(2.5rem,3.4vw,3.5rem);line-height:1;letter-spacing:-.01em;color:var(--naranja-claro);text-wrap:balance}
+  .sec + .sec .sec__cuerpo{box-shadow:inset 0 1px rgb(253 250 244 / .1)}
+  .sec__cuerpo ul,.nota{width:100%;max-width:36rem}
+  .fila{padding:.8125rem 0;border-bottom:0}
+  .fl-top{gap:1rem}
+  .fl-top h3{font-family:var(--f-titulo);font-weight:800;text-transform:uppercase;font-size:1.75rem;line-height:1.08;letter-spacing:0;color:#fff;text-wrap:balance}
+  .fl-top h3 .t{color:var(--naranja-claro)}
+  .gui{border-bottom:1px solid rgb(253 250 244 / .16);transform:translateY(-.3125rem)}
+  .precio{font-weight:500;font-size:1.0625rem;color:var(--crema)}
+  .precio i{color:var(--naranja-claro)}
+  .desc{margin-top:.375rem;max-width:32rem;color:var(--crema-suave);font-size:1rem;line-height:1.6}
+  .nota{margin-top:.75rem;padding-top:1rem;border-top:1px solid rgb(253 250 244 / .16);color:var(--crema-suave);font-size:.9375rem}
+  .nota b{color:var(--naranja-claro)}
+  .grupo{padding:2rem 0 .25rem;color:var(--naranja-claro);font-size:1.375rem}
+  .grupo:first-child{padding-top:.5rem}
+  :focus-visible{outline-color:var(--crema)}
+
+  .pie{margin-left:var(--escena);min-height:var(--alto-pie);align-content:center;padding-block:1rem}
+}
+@media (min-width:56em) and (prefers-reduced-motion:reduce){
+  .sec__foto img{height:100%}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<div class="ambiente" aria-hidden="true"></div>
+
+<header class="top"><div class="ancho">
+  <img src="assets/img/logo-ame.webp" width="668" height="280" alt="Amé Specialty Coffee">
+  <h1>Nuestra <em class="acento">carta</em></h1>
+</div></header>
+
+<nav class="cats" aria-label="Categorías de la carta"><div class="ancho" id="nav"></div></nav>
+
+<main class="ancho" id="menu"></main>
+
+<footer class="pie">
+  <p>Precios en bolivianos. Si tenés alguna alergia, avisanos antes de pedir.</p>
+  <a class="btn" href="https://wa.me/59175026695" target="_blank" rel="noopener" data-track="whatsapp-menu">Escribir por WhatsApp</a>
+  <noscript><a href="menu.pdf">Ver la carta en PDF</a></noscript>
+</footer>
+
+<script src="assets/carta.js"></script>
+<script>
+/* Cada sección usa menu-<id>.webp en el panel y en celular, y menu-grande-<id>.webp a pantalla completa (optimizar-imagenes.mjs) */
+
+/* ============================================================ */
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nombre = s=> s.endsWith("*") ? esc(s.replace(/\*+$/,""))+`<span class="t">${s.match(/\*+$/)[0]}</span>` : esc(s);
+const precio = p=> esc(p).split("/").join("<i>/</i>");
+const titulo = t=> esc(t).replace(/\|([^|]+)\|/,'<em class="acento">$1</em>');
+const sinMarcas = t=> t.replace(/\|/g,"");
+
+const nav=document.getElementById("nav"), menu=document.getElementById("menu");
+MENU.forEach(sec=>{
+  nav.insertAdjacentHTML("beforeend",`<a href="#${sec.id}">${esc(sec.nav)}</a>`);
+  const filas=sec.items.map(it=>it.grupo?`<li class="grupo"><h3 style="font:inherit">${esc(it.grupo)}</h3></li>`:`<li class="fila"><div class="fl-top"><h3>${nombre(it.n)}</h3>${it.nuevo?'<span class="nuevo">Nuevo</span>':""}<span class="gui" aria-hidden="true"></span><span class="precio">${precio(it.p)}</span></div>${it.d?`<p class="desc">${esc(it.d)}</p>`:""}</li>`).join("");
+  menu.insertAdjacentHTML("beforeend",`<section class="sec" id="${sec.id}" aria-labelledby="t-${sec.id}">
+    <div class="sec__foto"><div class="sec__fijo">
+      <picture style="display:contents"><source media="(min-width:56em)" srcset="assets/img/menu-grande-${sec.id}.webp"><img src="assets/img/menu-${sec.id}.webp" alt="" loading="lazy" decoding="async"></picture>
+      </div>
+      <div class="sec__titulos"><h2 id="t-${sec.id}" aria-label="${esc(sinMarcas(sec.t))}">${titulo(sec.t)}</h2>${sec.sub?`<p class="sec__sub">${esc(sec.sub)}</p>`:""}</div>
+    </div>
+    <div class="sec__cuerpo"><p class="sec__rotulo" aria-hidden="true">${esc(sec.rotulo||sec.nav)}</p><ul>${filas}</ul>${sec.nota?`<p class="nota">${sec.nota}</p>`:""}</div>
+  </section>`);
+});
+
+/* Marca en la barra la categoría que se está viendo. Al tocar un botón, se marca en el acto
+   y queda fijo hasta que termine el scroll o la persona mueva la página por su cuenta */
+const enlaces=[...nav.querySelectorAll("a")], secciones=[...document.querySelectorAll(".sec")];
+let marcada=null, elegida=null, soltar=0;
+function marcar(){
+  const alto=window.innerHeight; let actual=secciones[0];
+  secciones.forEach(s=>{ if(s.getBoundingClientRect().top<alto*.4) actual=s; });
+  if(alto+window.scrollY>=document.documentElement.scrollHeight-4) actual=secciones[secciones.length-1];
+  if(elegida) actual=elegida;
+  if(actual===marcada) return; marcada=actual;
+  enlaces.forEach(a=>{
+    const si=a.getAttribute("href")==="#"+actual.id;
+    a.classList.toggle("on",si);
+    if(si){ a.setAttribute("aria-current","true"); nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:"smooth"}); }
+    else a.removeAttribute("aria-current");
+  });
+}
+
+function soltarAlTerminar(){ clearTimeout(soltar); soltar=setTimeout(()=>{ elegida=null; },160); }
+nav.addEventListener("click",e=>{
+  const a=e.target.closest("a"); if(!a) return;
+  elegida=document.getElementById(a.getAttribute("href").slice(1));
+  marcar(); soltarAlTerminar();
+});
+["wheel","touchstart","keydown"].forEach(t=>addEventListener(t,e=>{
+  if(t==="keydown"&&e.key!=="ArrowUp"&&e.key!=="ArrowDown"&&e.key!=="PageUp"&&e.key!=="PageDown"&&e.key!=="Home"&&e.key!=="End"&&e.key!==" ") return;
+  elegida=null;
+},{passive:true}));
+addEventListener("scroll",()=>{ if(elegida) soltarAlTerminar(); },{passive:true});
+
+/* Pantalla completa */
+const grande=matchMedia("(min-width:56em)"), quieto=matchMedia("(prefers-reduced-motion:reduce)");
+/* Mientras se lee, la foto se desplaza despacio y se asienta */
+function desplazar(){
+  if(!grande.matches) return;
+  const alto=innerHeight, recorrido=alto*.2;
+  secciones.forEach(s=>{
+    const c=s.getBoundingClientRect(), img=s.querySelector("img");
+    if(c.bottom<0||c.top>alto) return;
+    const p=(alto-c.top)/(alto+c.height);
+    img.style.transform=`translate3d(0,${(-p*recorrido).toFixed(1)}px,0) scale(${(1.06-.06*p).toFixed(4)})`;
+  });
+}
+function limpiarDesplazamiento(){ secciones.forEach(s=>{ s.querySelector("img").style.removeProperty("transform"); }); }
+
+/* Las fotos grandes se bajan y se decodifican antes de llegar, para que nunca entre un hueco en el barrido */
+function entrarGrande(){
+  secciones.forEach(s=>{ const img=s.querySelector("img"); img.loading="eager"; img.decoding="sync"; if(img.decode) img.decode().catch(()=>{}); });
+  if(!quieto.matches) desplazar();
+}
+
+let pendiente=false;
+function alBajar(){
+  marcar();
+  if(pendiente||quieto.matches) return;
+  pendiente=true;
+  requestAnimationFrame(()=>{ pendiente=false; desplazar(); });
+}
+function alCambiarTamano(){
+  if(grande.matches) entrarGrande();
+  else limpiarDesplazamiento();
+  if(marcada) marcada.scrollIntoView({block:"start",behavior:"instant"}); /* al ampliar o reducir, sigue en la misma sección */
+}
+addEventListener("scroll",alBajar,{passive:true});
+addEventListener("resize",()=>{ marcar(); if(!quieto.matches) desplazar(); });
+grande.addEventListener("change",alCambiarTamano);
+marcar();
+if(grande.matches) entrarGrande();
+</script>
+</body>
+</html>

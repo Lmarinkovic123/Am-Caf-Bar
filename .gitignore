@@ -9,3 +9,7 @@ desktop.ini
 
 # Host
 .vercel/
+
+# Solo local
+backups/
+temporary screenshots/

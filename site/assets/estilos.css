@@ -1,0 +1,846 @@
+/* Amé Café & Bar
+   Colores: los ingredientes de la taza (espresso, crema, leche) y el cuero de las sillas.
+   Letras: las de las tazas del local, condensadas pesadas con conectores en cursiva. */
+
+@font-face { font-family: "Sofia Sans Extra Condensed"; src: url("fuentes/sofia-sans-extra-condensed.woff2") format("woff2"); font-weight: 800; font-display: block; }
+@font-face { font-family: "Besley"; src: url("fuentes/besley.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: block; }
+@font-face { font-family: "Hanken Grotesk"; src: url("fuentes/hanken-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --espresso: #1b100a;
+  --cacao: #3a2217;
+  --cuero: #8a4523;
+  --crema: #d99b55;
+  --crema-clara: #e9b676;
+  --espuma: #f1e7da;
+  --leche: #fdfaf4;
+  --gris-cafe: #6a5548;
+  --leche-suave: #dccfc2;
+
+  --f-titulo: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+  --f-cursiva: "Besley", Georgia, serif;
+  --f-texto: "Hanken Grotesk", system-ui, sans-serif;
+
+  --e1: 0.5rem;
+  --e2: 1rem;
+  --e3: 1.5rem;
+  --e4: 2.5rem;
+  --e5: 4rem;
+  --seccion: clamp(3rem, 9vw, 9rem);
+  --margen: clamp(1.25rem, 4.5vw, 5rem);
+  --alto-barra: 4.25rem;
+
+  --resorte: cubic-bezier(0.3, 1.35, 0.45, 1);
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --sombra: 0 2px 4px rgb(27 16 10 / 0.14), 0 18px 36px -14px rgb(27 16 10 / 0.38);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; overflow-x: clip; background: var(--leche); color: var(--espresso); font: 400 1.0625rem/1.5 var(--f-texto); }
+
+h1, h2, h3, p, dl, dd, ul, figure, blockquote, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+ul { list-style: none; }
+img { display: block; width: 100%; height: auto; }
+a { color: inherit; }
+a, button, label, input { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+address { font-style: normal; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; }
+svg.relleno { fill: currentColor; stroke: none; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+.ancho { width: min(100% - 2 * var(--margen), 86rem); margin-inline: auto; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.saltar { position: fixed; z-index: 30; top: var(--e1); left: var(--e1); padding: var(--e1) var(--e2); background: var(--crema); color: var(--espresso); transform: translateY(-200%); }
+.saltar:focus { transform: none; }
+
+/* ---------- Piezas ---------- */
+
+.titulo, .lema { font-family: var(--f-titulo); font-weight: 800; text-transform: uppercase; text-wrap: balance; }
+.titulo { font-size: clamp(3.4rem, 8vw, 7.5rem); line-height: 0.88; letter-spacing: -0.012em; }
+.titulo i, .lema i { font-family: var(--f-cursiva); font-weight: 500; text-transform: none; letter-spacing: -0.02em; }
+.titulo i { font-size: 0.5em; white-space: nowrap; }
+
+/* Tres renglones apilados, como en la taza */
+.lema { font-size: min(20vw, 10rem); line-height: 0.82; letter-spacing: -0.015em; }
+.lema span, .lema i { display: block; white-space: nowrap; }
+.lema i { font-size: 0.34em; line-height: 1.05; padding-left: 0.1em; }
+/* Dentro de una línea animada, la chica es la línea: si no, reserva el alto de una grande */
+.lema .sube:has(i), .lema .sube-ya:has(i) { font-size: 0.34em; line-height: 1.05; }
+.lema .sube i, .lema .sube-ya i { font-size: 1em; }
+
+.logo { display: block; width: 6.5rem; aspect-ratio: 668 / 280; background: currentColor; -webkit-mask: url("img/logo-ame.webp") center / contain no-repeat; mask: url("img/logo-ame.webp") center / contain no-repeat; }
+
+.botones { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3.35rem; padding: 0 1.5rem; border: 2px solid transparent; border-radius: 99px;
+  font-weight: 650; line-height: 1; text-decoration: none; white-space: nowrap;
+  transition: transform 280ms var(--resorte), background-color 160ms ease, color 160ms ease;
+}
+.boton--crema { background: var(--crema); color: var(--espresso); }
+.boton--espresso { background: var(--espresso); color: var(--leche); }
+.boton--linea, .boton--borde { border-color: currentColor; }
+.enlace { display: inline-block; padding: 0.4rem 0; font-weight: 650; text-decoration-thickness: 2px; text-underline-offset: 0.35em; transition: transform 280ms var(--resorte); }
+.boton:active, .enlace:active { transform: scale(0.96); }
+@media (hover: hover) {
+  .boton:hover { transform: translateY(-3px); }
+  .boton:active { transform: scale(0.96); }
+  .boton--crema:hover { background: var(--crema-clara); }
+  .boton--espresso:hover { background: var(--cacao); }
+  .boton--linea:hover { background: var(--leche); color: var(--espresso); }
+  .boton--borde:hover { background: var(--espresso); color: var(--leche); }
+  .enlace:hover { transform: translateX(5px); }
+}
+
+.estado { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; }
+.estado::before { content: ""; flex: none; width: 0.65rem; height: 0.65rem; border: 2px solid currentColor; border-radius: 50%; }
+.estado.abierto::before { background: currentColor; }
+
+/* Línea del horario, con la hora actual */
+.jornada { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 0.6rem; max-width: 30rem; font-weight: 600; font-size: 0.9375rem; }
+.jornada > span:nth-of-type(2) { text-align: center; }
+.jornada > span:nth-of-type(3) { text-align: right; }
+.jornada__linea { position: relative; grid-column: 1 / -1; height: 1.1rem; border: 2px solid currentColor; border-radius: 99px; overflow: hidden; }
+.jornada__ahora { position: absolute; inset: 0; background: currentColor; transform: scaleX(var(--dia, 0)); transform-origin: left; }
+
+/* ---------- Encabezado ---------- */
+
+.barra {
+  position: absolute; z-index: 10; inset: 0 0 auto; height: var(--alto-barra); padding-inline: var(--margen);
+  display: flex; align-items: center; gap: var(--e4);
+  color: var(--espresso);
+}
+.con-hero .barra { color: var(--leche); }
+.barra__logo { margin-right: auto; transition: transform 280ms var(--resorte); }
+.barra__links { display: none; gap: clamp(1.25rem, 2.4vw, 2.25rem); }
+.barra__links a { padding: 0.5rem 0; background-position: 0 90%; font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 90% / 0 2px no-repeat; }
+.barra__redes { display: flex; align-items: center; margin-right: -0.7rem; }
+.barra__redes a { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.9rem; height: 2.9rem; font-weight: 650; text-decoration: none; transition: transform 280ms var(--resorte); }
+.barra__redes svg { width: 1.6rem; }
+.barra__wa span { display: none; }
+.barra a:active { transform: scale(0.92); }
+@media (hover: hover) {
+  .barra__links a:hover { background-size: 100% 2px; }
+  .barra__logo:hover, .barra__redes a:hover { transform: scale(1.06); }
+}
+
+/* ---------- Hero ---------- */
+
+.hero { position: relative; isolation: isolate; display: flex; min-height: 100svh; background: var(--espresso); color: var(--leche); }
+.hero__foto { position: absolute; z-index: -1; inset: 0 0 auto; height: min(50lvh, 110vw); overflow: hidden; }
+.hero__foto img { height: 100%; object-fit: cover; object-position: 50% 100%; }
+.hero__foto::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(to top, var(--espresso), rgb(27 16 10 / 0.55) 18%, transparent 46%), linear-gradient(to bottom, rgb(27 16 10 / 0.7), transparent 34%); }
+.hero__texto { display: grid; align-content: end; justify-items: start; gap: 0.95rem; width: 100%; padding: min(33lvh, 84vw) var(--margen) 2.6rem; }
+.hero__texto > p { max-width: 27em; color: var(--leche-suave); text-wrap: balance; }
+.hero__datos { display: flex; flex-wrap: wrap; gap: 0.2rem 1.5rem; font-size: 0.9875rem; }
+.hero__datos .estado { color: var(--leche); }
+.hero__datos a { padding-block: 0.2rem; text-underline-offset: 0.3em; text-decoration-color: rgb(253 250 244 / 0.45); transition: color 160ms ease; }
+.hero__datos a:hover, .hero__datos a:active { color: var(--crema); }
+.hero__datos b { color: var(--crema); }
+.hero--visita { min-height: 0; }
+.hero--visita .hero__texto { padding-top: min(30lvh, 72vw); padding-bottom: var(--e4); }
+
+/* Teléfonos chicos: la última línea queda por encima del botón "Menú" */
+@media (max-width: 699px) and (max-height: 600px) {
+  .hero--inicio .lema { font-size: 16vw; }
+  .hero--inicio .hero__texto { gap: 0.75rem; padding-bottom: 4.6rem; }
+}
+@media (max-width: 359px) { .hero .boton { padding-inline: 1.05rem; font-size: 1rem; } }
+
+/* ---------- El día ---------- */
+
+.dia { background: var(--leche); }
+.dia__cabeza { display: grid; gap: var(--e3); padding-block: var(--seccion) var(--e3); }
+.turnos { display: grid; grid-template-columns: repeat(4, auto); max-width: 34rem; padding: 0.3rem; border-radius: 99px; background: var(--espuma); }
+.turnos label { position: relative; cursor: pointer; }
+.turnos input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.turnos span { display: block; padding: 0.8rem clamp(0.4rem, 2.2vw, 1.1rem); border-radius: 99px; font-size: clamp(0.9rem, 4vw, 1.0625rem); font-weight: 650; line-height: 1.2; text-align: center; transition: background-color 160ms ease, color 160ms ease; }
+.turnos input:checked + span { background: var(--espresso); color: var(--leche); }
+.turnos input:focus-visible + span { outline: 3px solid var(--espresso); outline-offset: 3px; }
+.turnos input:active + span { opacity: 0.75; }
+@media (hover: hover) { .turnos label:hover input:not(:checked) + span { background: var(--crema-clara); } }
+html:not(.js) .turnos { display: none; }
+
+/* Los tres paneles ocupan el mismo lugar: cambiar de momento no mueve la página */
+.js .paneles { display: grid; }
+.js .paneles .capitulo { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 260ms ease, visibility 0s 260ms; }
+.js .paneles .capitulo.activo { z-index: 1; visibility: visible; opacity: 1; transition: opacity 260ms ease; }
+.capitulo { display: grid; grid-template-rows: auto 1fr; background: var(--fondo); color: var(--letra); }
+.capitulo--cafe { --fondo: var(--crema); --letra: var(--espresso); }
+.capitulo--desayunos { --fondo: var(--cuero); --letra: var(--leche); }
+.capitulo--postres { --fondo: var(--cacao); --letra: var(--leche); }
+.capitulo--cocteles { --fondo: var(--espresso); --letra: var(--leche); }
+.capitulo__foto { overflow: hidden; }
+.capitulo__foto img { aspect-ratio: 1 / 0.62; object-fit: cover; object-position: 50% 55%; }
+.capitulo--cocteles .capitulo__foto img { object-position: 50% 42%; }
+.capitulo__texto { display: grid; align-content: start; justify-items: start; gap: 0.9rem; padding: var(--e3) var(--margen) var(--e4); }
+.capitulo__intro { max-width: 26em; font-size: 1.1rem; text-wrap: pretty; }
+.platos { width: 100%; max-width: 34rem; }
+.platos li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.55rem; border-top: 2px solid color-mix(in srgb, var(--letra) 20%, transparent); }
+.platos b { font-size: 1.0625rem; font-weight: 650; }
+.boton--panel { background: var(--letra); color: var(--fondo); }
+.platos span { font-weight: 650; white-space: nowrap; }
+
+/* ---------- La taza ---------- */
+
+.barra-cafe { padding-block: var(--seccion); background: var(--crema); overflow: clip; }
+.barra-cafe__grilla { display: grid; gap: 1.1rem; }
+.barra-cafe__cabeza { display: grid; gap: 0.5rem; font-size: 1.1rem; }
+.opciones { display: flex; gap: 0.5rem; margin-inline: calc(-1 * var(--margen)); padding: 0.4rem var(--margen); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.opciones::-webkit-scrollbar { display: none; }
+.opciones label { position: relative; flex: none; cursor: pointer; }
+.opciones input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opciones span { display: block; padding: 0.7rem 1.1rem; border: 2px solid var(--espresso); border-radius: 99px; font-weight: 650; line-height: 1.2; transition: transform 280ms var(--resorte), background-color 160ms ease, color 160ms ease; }
+.opciones input:checked + span { background: var(--espresso); color: var(--leche); }
+.opciones input:focus-visible + span { outline: 3px solid var(--espresso); outline-offset: 3px; }
+.opciones input:active + span { transform: scale(0.95); }
+@media (hover: hover) { .opciones label:hover input:not(:checked) + span { background: var(--crema-clara); transform: translateY(-2px); } }
+html:not(.js) .opciones { display: none; }
+.taza { display: block; width: min(100%, 22rem); margin-inline: auto; overflow: visible; }
+.taza__cuerpo, .taza__plato { fill: var(--leche); stroke: none; }
+.taza__asa { stroke: var(--leche); stroke-width: 22; }
+.taza__vacio { fill: var(--espuma); stroke: none; }
+.capa { stroke: none; transition: transform 800ms var(--suave), fill 400ms ease; }
+.capa-texto { stroke: none; font: 650 15px var(--f-texto); transition: opacity 260ms ease; }
+/* Los fríos se sirven en vaso */
+.taza.vaso .taza__asa, .taza.vaso .taza__plato { opacity: 0; }
+.receta { display: grid; justify-items: start; gap: 0.5rem; }
+.receta > div { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.3rem 1rem; width: 100%; min-height: 6.25rem; align-content: start; }
+.receta__nombre { font: 800 clamp(2.9rem, 6vw, 5.5rem)/0.9 var(--f-titulo); text-transform: uppercase; }
+.receta__precio { font: 800 clamp(1.9rem, 3vw, 2.75rem)/1 var(--f-titulo); white-space: nowrap; }
+.receta__nota { grid-column: 1 / -1; max-width: 26em; font-size: 1.1rem; line-height: 1.4; }
+.receta__aviso { font-size: 0.9375rem; }
+.receta .boton { margin-top: 0.4rem; }
+
+/* ---------- Bolsas de café: cuerpo mate y etiqueta de color ---------- */
+
+.bolsa { --cuerpo: #2b1a12; --etiqueta: var(--crema); --tinta: var(--espresso); position: relative; display: block; container-type: inline-size; filter: none; }
+.bolsa svg { display: block; width: 100%; fill: none; stroke: none; }
+.bolsa svg .bolsa__cuerpo { fill: var(--cuerpo); }
+.bolsa__valvula circle { fill: #000; fill-opacity: 0.35; stroke: #fff; stroke-opacity: 0.16; }
+.bolsa__etiqueta { position: absolute; inset: 27% 17% 13%; display: flex; flex-direction: column; justify-content: space-between; padding: 6cqw 5cqw; border-radius: 1.5cqw; background: var(--etiqueta); color: var(--tinta); box-shadow: 0 1px 2px rgb(0 0 0 / 0.35); }
+.bolsa__etiqueta .logo { width: 26cqw; }
+.bolsa__etiqueta b { font: 800 24.5cqw/0.85 var(--f-titulo); text-transform: uppercase; letter-spacing: -0.01em; }
+.bolsa__etiqueta small { min-height: 2.4em; font: italic 500 5.9cqw/1.2 var(--f-cursiva); }
+.bolsa--reir { --etiqueta: var(--leche); --tinta: var(--cuero); }
+.bolsa--amar { --etiqueta: var(--cuero); --tinta: var(--leche); }
+.bolsa--geisha { --cuerpo: #d9c3a5; --etiqueta: var(--espresso); --tinta: var(--crema-clara); }
+
+/* ---------- Café en grano ---------- */
+
+.granos { padding-block: var(--seccion); background: var(--espuma); overflow: clip; }
+.granos__cabeza { display: grid; justify-items: start; gap: 0.9rem; font-size: 1.1rem; }
+.bolsas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-top: var(--e3); text-align: center; }
+.bolsas h3 { margin-top: 0.6rem; font: 800 1.5rem/1 var(--f-titulo); text-transform: uppercase; }
+.bolsas p { font-weight: 600; font-size: 0.9375rem; }
+.bolsas .bolsa { transition: transform 420ms var(--resorte); }
+@media (hover: hover) { .bolsas li:hover .bolsa { transform: translateY(-10px) rotate(-2deg); } }
+@media (max-width: 699px) { .bolsas .bolsa__etiqueta small { visibility: hidden; } }
+
+/* ---------- Opiniones ---------- */
+
+.opiniones { padding-block: var(--seccion); background: var(--cacao); color: var(--leche); }
+.opiniones__grilla { display: grid; gap: var(--e3); justify-items: start; }
+.opiniones__foto { width: 100%; }
+.opiniones__foto .entra__marco { height: 100%; overflow: hidden; border-radius: 1.25rem; }
+.opiniones__foto img { aspect-ratio: 1 / 0.5; object-fit: cover; object-position: 50% 76%; }
+.opiniones__cabeza { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--e2) var(--e4); width: 100%; }
+.nota-google { display: flex; align-items: center; gap: 1rem; }
+.nota-google strong { font: 800 5.25rem/0.72 var(--f-titulo); color: var(--crema); }
+.nota-google p { font-weight: 600; line-height: 1.3; }
+.estrellas { display: block; width: 8rem; margin-bottom: 0.35rem; fill: none; stroke: none; }
+.opiniones__citas { display: grid; gap: 0.9rem; width: 100%; }
+.opiniones blockquote { height: 100%; padding: 1.35rem 1.4rem; border-radius: 1.25rem; background: var(--leche); color: var(--espresso); }
+.opiniones blockquote p::before { content: "“"; }
+.opiniones blockquote p::after { content: "”"; }
+.opiniones blockquote p { font-size: 1.125rem; line-height: 1.45; text-wrap: pretty; }
+
+/* ---------- Visitanos ---------- */
+
+.llegar { padding-block: var(--seccion); }
+.llegar__grilla { display: grid; gap: var(--e4); }
+.llegar__datos { display: grid; align-content: center; gap: var(--e3); }
+.llegar dl { display: grid; gap: var(--e2); }
+.llegar dt { font: italic 500 1.15rem/1.4 var(--f-cursiva); color: var(--cuero); }
+.llegar dd { max-width: 26em; font-size: 1.15rem; }
+.llegar dd a:hover, .llegar dd a:active { color: var(--cuero); }
+.mapa { width: 100%; height: clamp(15rem, 40vh, 40rem); border: 0; border-radius: 1.25rem; background: var(--espuma); }
+.maneras { padding-block: var(--seccion); background: var(--crema); }
+.maneras ul { display: grid; margin-top: var(--e4); }
+.maneras li { display: grid; align-content: start; justify-items: start; gap: 0.5rem; padding-block: var(--e3); border-top: 3px solid var(--espresso); }
+.maneras h3 { font: 800 clamp(2.5rem, 4.4vw, 4rem)/0.9 var(--f-titulo); text-transform: uppercase; }
+.maneras p { max-width: 24em; font-size: 1.1rem; }
+
+.perdida { display: grid; min-height: 100svh; place-items: center; padding: calc(var(--alto-barra) + 2rem) 0 4rem; background: var(--crema); text-align: center; }
+.perdida .ancho { display: grid; justify-items: center; gap: var(--e3); }
+.perdida .taza { width: min(70%, 18rem); }
+
+/* ---------- Pie ---------- */
+
+.pie { padding: var(--e4) 0 var(--e3); background: var(--espresso); color: var(--leche-suave); }
+.pie__grilla { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e3); }
+.pie .logo { grid-column: 1 / -1; width: 14rem; margin-bottom: 0.5rem; color: var(--leche); }
+.pie h2 { margin-bottom: 0.4rem; font: italic 500 1.15rem/1.2 var(--f-cursiva); color: var(--crema); }
+.pie nav { display: grid; justify-items: start; align-content: start; }
+.pie nav a { padding: 0.3rem 0; text-decoration-color: transparent; text-underline-offset: 0.3em; transition: color 160ms ease; }
+.pie nav a:hover, .pie nav a:active { color: var(--leche); text-decoration-color: var(--crema); }
+.pie__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 2rem; margin-top: var(--e3); padding-right: 4rem; font-size: 0.9375rem; }
+.frase { display: flex; flex-wrap: wrap; gap: 0 0.7em; font: 800 1.15rem/1.3 var(--f-titulo); text-transform: uppercase; color: var(--leche); }
+.frase span { white-space: nowrap; }
+.frase i { font: italic 500 0.62em/1 var(--f-cursiva); text-transform: none; color: var(--crema); }
+
+/* ---------- Menú: botón flotante y pop-up, los mismos de Panpino (los arma sitio.js) ---------- */
+
+/* Mientras el panel está abierto, la página de atrás queda fija donde estaba */
+html.menu-abierto {
+  overflow: hidden;
+}
+@media (max-width: 39.99em) {
+  /* En iPhone, overflow: hidden no alcanza: el body queda fijo */
+  html.menu-abierto body {
+    position: fixed;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+  }
+}
+
+/* Botón flotante: una sola forma que se transforma. La pastilla "Menú" se cierra hasta ser un círculo
+   mientras el taza se inclina apenas, y al volver se abre al revés.
+   La forma se recorta con clip-path (no cambia el tamaño ni mueve nada de la página).
+   La sombra va en el botón, porque el recorte cortaría la de la forma */
+.menu-flotante {
+  position: fixed;
+  right: var(--e2);
+  bottom: calc(var(--e2) + env(safe-area-inset-bottom, 0px));
+  z-index: 41;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--espresso);
+  font: 700 1.0625rem/1 var(--f-texto);
+  cursor: pointer;
+  pointer-events: none; /* solo responde la parte visible: el círculo no tapa lo que está al lado */
+  filter: drop-shadow(0 2px 3px rgb(27 16 10 / 0.28)) drop-shadow(0 12px 18px rgb(27 16 10 / 0.32));
+  transform-origin: 100% 50%;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.35s var(--resorte), opacity 0.2s var(--suave), visibility 0s linear 0s;
+}
+.menu-flotante__forma {
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--crema);
+  clip-path: inset(0 0 0 0 round 999px);
+  pointer-events: auto;
+  transform-origin: 100% 50%;
+  transition: clip-path 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.menu-flotante.es-chico .menu-flotante__forma {
+  clip-path: inset(0 0 0 calc(100% - 3.25rem) round 999px);
+  transform: scale(0.96);
+}
+.menu-flotante__texto {
+  padding-left: var(--e3);
+  white-space: nowrap;
+  transition: opacity 0.24s var(--suave) 0.1s, transform 0.36s var(--suave) 0.04s;
+}
+.menu-flotante.es-chico .menu-flotante__texto {
+  opacity: 0;
+  transform: translateX(0.5rem);
+  transition: opacity 0.14s var(--suave), transform 0.3s var(--suave);
+}
+.menu-flotante__icono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+}
+.icono-taza {
+  flex: none;
+  width: 2rem;
+  height: auto;
+}
+/* Solo cuando el botón cambia de forma: no al cargar la página */
+.menu-flotante.se-movio .icono-taza {
+  animation: taza-vuelve 0.42s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.menu-flotante.se-movio.es-chico .icono-taza {
+  animation-name: taza-se-va;
+}
+@keyframes taza-se-va {
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+@keyframes taza-vuelve {
+  50% {
+    transform: rotate(12deg);
+  }
+}
+/* Cada 15 s (sitio.js pone .llama): el botón entero se infla y el taza se sacude, para llamar la atención.
+   Va en el contenedor del ícono y no en el SVG, para no pisar la inclinación al cambiar de forma */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-flotante.llama .menu-flotante__icono {
+    animation: taza-llama 1.1s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  }
+  /* Todo el botón se infla y vuelve con un rebote. Usa la propiedad scale, no transform,
+     para sumarse al hover y al active en lugar de pisarlos */
+  .menu-flotante.llama {
+    animation: boton-se-infla 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+/* Ya en círculo, se infla desde el centro del círculo y no desde el borde derecho de la pastilla */
+.menu-flotante.es-chico {
+  transform-origin: calc(100% - 1.625rem) 50%;
+}
+@keyframes boton-se-infla {
+  0%, 100% {
+    scale: 1;
+  }
+  22% {
+    scale: 1.22;
+  }
+  42% {
+    scale: 0.94;
+  }
+  60% {
+    scale: 1.1;
+  }
+  78% {
+    scale: 0.98;
+  }
+}
+@keyframes taza-llama {
+  0%, 100% {
+    transform: none;
+  }
+  12% {
+    transform: translateY(-3px) rotate(-14deg) scale(1.08);
+  }
+  26% {
+    transform: translateY(-3px) rotate(12deg) scale(1.08);
+  }
+  40% {
+    transform: translateY(-2px) rotate(-10deg) scale(1.05);
+  }
+  54% {
+    transform: translateY(-1px) rotate(7deg) scale(1.03);
+  }
+  68% {
+    transform: rotate(-4deg);
+  }
+  82% {
+    transform: rotate(2deg);
+  }
+}
+.menu-flotante:hover {
+  transform: scale(1.06);
+}
+.menu-flotante:active {
+  transform: scale(0.94);
+}
+.menu-flotante:focus-visible {
+  outline: none;
+}
+.menu-flotante:focus-visible .menu-flotante__icono {
+  outline: 3px solid var(--espresso);
+  outline-offset: -5px;
+  border-radius: 50%;
+}
+html.menu-abierto .menu-flotante {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s var(--suave), visibility 0s linear 0.12s;
+}
+
+/* Panel, celular: sube desde abajo hasta 65 % de la pantalla */
+.menu-ventana {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  height: 65vh;
+  height: 65svh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--espresso); /* la barra y el encabezado del menú se ven como una sola pieza */
+  box-shadow: 0 -18px 50px -12px rgb(27 16 10 / 0.55);
+}
+.menu-ventana[open] {
+  display: flex;
+  flex-direction: column;
+}
+.menu-ventana:focus {
+  outline: none;
+}
+.menu-ventana.es-alta,
+.menu-ventana.es-completa {
+  height: 100vh;
+  height: 100dvh;
+}
+.menu-ventana.es-completa {
+  border-radius: 0;
+}
+.menu-ventana::backdrop {
+  background: rgb(27 16 10 / 0.55);
+}
+.menu-barra {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--e1);
+  height: 3.25rem;
+  padding: 0 var(--e2);
+  touch-action: none; /* el arrastre es solo de aquí: el contenido del menú scrollea normal */
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.menu-ventana.es-completa .menu-barra {
+  height: calc(3.25rem + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.menu-asa {
+  position: absolute;
+  top: var(--e1);
+  left: 50%;
+  width: 2.75rem;
+  height: 0.3125rem;
+  margin-left: -1.375rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.5);
+}
+.menu-ventana.es-completa .menu-asa {
+  top: calc(var(--e1) + env(safe-area-inset-top, 0px));
+}
+.menu-boton {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  color: var(--leche);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.22s var(--resorte);
+}
+.menu-cerrar {
+  background: var(--leche);
+  color: var(--espresso);
+  box-shadow: 0 4px 14px rgb(27 16 10 / 0.45);
+}
+.menu-boton:hover {
+  transform: scale(1.08);
+}
+.menu-boton:active {
+  transform: scale(0.92);
+}
+.menu-boton:focus-visible {
+  outline: 3px solid var(--crema-clara);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+.menu-marco {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: var(--espuma);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-ventana[open] {
+    animation: menu-sube 0.32s var(--suave);
+  }
+  .menu-ventana[open]::backdrop {
+    animation: menu-fondo 0.32s var(--suave);
+  }
+}
+@keyframes menu-sube {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes menu-aparece {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.98);
+  }
+}
+@keyframes menu-fondo {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 40em) {
+  /* Botón flotante, compu: igual que en celular, solo un poco más separado del borde */
+  .menu-flotante {
+    right: var(--e3);
+    bottom: var(--e3);
+  }
+
+  /* Panel, compu: tipo chat, anclado abajo a la derecha */
+  .menu-ventana {
+    inset: auto var(--e3) var(--e3) auto;
+    width: 26rem;
+    height: 80vh;
+    height: 80svh;
+    border-radius: 1.25rem;
+    box-shadow: 0 2px 4px rgb(27 16 10 / 0.2), 0 12px 28px -8px rgb(27 16 10 / 0.4), 0 40px 90px -20px rgb(27 16 10 / 0.7);
+  }
+  .menu-ventana.es-completa {
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .menu-ventana::backdrop {
+    background: rgb(27 16 10 / 0.32);
+  }
+  .menu-asa {
+    display: none;
+  }
+  .menu-barra {
+    height: 3rem;
+    cursor: default;
+    touch-action: auto;
+  }
+}
+/* Pantalla completa, compu: el menú ocupa todo y los botones flotan encima (mismo corte que menu.html) */
+@media (min-width: 1024px) {
+  .menu-ventana.es-completa {
+    background: var(--espresso);
+  }
+  .menu-ventana.es-completa .menu-barra {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    height: 3.5rem;
+  }
+  .menu-ventana.es-completa .menu-marco {
+    background: var(--espresso);
+  }
+}
+@media (min-width: 40em) and (prefers-reduced-motion: no-preference) {
+  .menu-ventana[open] {
+    animation: menu-aparece 0.26s var(--suave);
+  }
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 700px) {
+  .hero__foto { height: 60lvh; }
+  .hero__texto { padding-top: 42lvh; padding-bottom: 2rem; }
+  .capitulo { grid-template: auto / 1fr 1fr; }
+  .capitulo__foto { position: relative; }
+  .capitulo__foto img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .capitulo__texto { align-content: center; padding-block: var(--e4); }
+  .opciones { flex-wrap: wrap; }
+  .barra-cafe__grilla { grid-template-columns: 1fr 1fr; align-items: center; gap: var(--e3) var(--e4); }
+  .barra-cafe__cabeza, .opciones { grid-column: 1 / -1; }
+  .bolsas { gap: 1.25rem; }
+  .opiniones__grilla { grid-template-columns: 1fr 1.5fr; gap: var(--e3) var(--e4); }
+  .opiniones__foto { position: relative; height: 100%; grid-row: 1 / 4; }
+  .opiniones__foto img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .opiniones__foto .entra__marco { position: relative; }
+  .opiniones__cabeza { align-self: end; }
+  .opiniones__grilla .boton { align-self: start; }
+  .maneras ul { grid-template-columns: repeat(3, 1fr); gap: var(--e3); }
+  .pie__grilla { grid-template-columns: auto auto auto auto; justify-content: space-between; }
+  .pie__legal { justify-content: space-between; padding-right: 8rem; }
+  .frase { font-size: 1.5rem; }
+}
+
+/* ---------- Computador ---------- */
+
+@media (min-width: 1024px) {
+  :root { --alto-barra: 5rem; }
+  html { scroll-padding-top: calc(var(--alto-barra) + 1rem); }
+  body { line-height: 1.6; }
+  .barra { position: fixed; }
+  .barra::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--leche); box-shadow: 0 1px 0 rgb(27 16 10 / 0.12); transition: opacity 240ms ease; }
+  .con-hero:not(.bajado) .barra::before { opacity: 0; }
+  .con-hero.bajado .barra { color: var(--espresso); }
+  .barra__links { display: flex; }
+  .barra__wa { margin-left: 0.5rem; }
+  .barra__wa span { display: inline; }
+  .barra .logo { width: 7.25rem; }
+  .barra__logo { margin-right: 0; }
+  .barra__redes { margin-left: auto; margin-right: 0; }
+
+  .lema { font-size: clamp(7rem, min(11.8vw, 24svh), 15rem); }
+  .hero { min-height: max(92svh, 38rem); }
+  .hero__foto { inset: 0 0 0 auto; width: 56%; height: auto; }
+  .hero__foto img { object-position: 50% 74%; }
+  .hero__foto::after {
+    inset: 0 0 0 -1px;
+    background: linear-gradient(to right, var(--espresso), rgb(27 16 10 / 0.8) 16%, rgb(27 16 10 / 0.25) 38%, transparent 56%), linear-gradient(to bottom, rgb(27 16 10 / 0.72), transparent 26%);
+  }
+  .hero__texto { padding: 6rem var(--margen) 3rem; gap: 1.4rem; }
+  .hero__texto > p { font-size: 1.3rem; }
+  .hero--visita { min-height: max(76svh, 36rem); }
+  .hero--visita .lema { font-size: clamp(6rem, min(9.5vw, 19svh), 12rem); }
+  .mapa { height: clamp(26rem, 62vh, 40rem); }
+  .hero--visita .hero__texto { padding: 6rem var(--margen) 3rem; }
+  .hero--visita .hero__foto { width: 100%; height: auto; }
+  .hero--visita .hero__foto img { object-position: 50% 48%; }
+  .hero--visita .hero__foto::after { background: linear-gradient(to right, rgb(27 16 10 / 0.92), rgb(27 16 10 / 0.62) 36%, rgb(27 16 10 / 0.08) 72%), linear-gradient(to bottom, rgb(27 16 10 / 0.72), transparent 26%), linear-gradient(to top, rgb(27 16 10 / 0.6), transparent 40%); }
+
+  .dia__cabeza { grid-template-columns: 1fr auto; align-items: end; padding-block: 5rem 2rem; }
+  .dia .dia__cabeza .titulo { max-width: none; font-size: clamp(3.5rem, 6vw, 6rem); }
+  .turnos { min-width: 25rem; }
+  .paneles { width: min(100% - 2 * var(--margen), 86rem); margin-inline: auto; }
+  .capitulo { min-height: 33rem; border-radius: 1.5rem; overflow: hidden; }
+  html:not(.js) .capitulo + .capitulo { margin-top: 1.5rem; }
+  .capitulo__texto { padding: 2.5rem clamp(2.5rem, 4.500vw, 5rem); gap: 1rem; }
+  .capitulo .titulo { font-size: clamp(3.5rem, 5.4vw, 5.5rem); }
+
+  .barra-cafe { padding-block: 6rem; }
+  .barra-cafe__grilla { grid-template-columns: 1fr 1.15fr; gap: 1.75rem clamp(3rem, 6vw, 7rem); }
+  .barra-cafe__cabeza { grid-column: 1; font-size: 1.2rem; }
+  .barra-cafe__cabeza .titulo { font-size: clamp(3.75rem, 6.6vw, 7rem); }
+  .opciones { grid-column: 1; margin: 0; padding: 0; overflow: visible; }
+  .receta { grid-column: 1; }
+  .receta > div { grid-template-columns: auto 1fr; justify-content: start; column-gap: 1.5rem; }
+  .barra-cafe__taza { grid-column: 2; grid-row: 1 / 4; }
+  .taza { width: 100%; max-height: 78svh; }
+
+  .granos { padding-block: 6rem; }
+  .granos .ancho { display: grid; grid-template-columns: 1fr 2.3fr; align-items: center; gap: clamp(2.5rem, 5vw, 5rem); }
+  .granos .titulo { font-size: clamp(3.5rem, 6vw, 6rem); }
+  .bolsas { gap: clamp(1.25rem, 2vw, 2rem); margin: 0; }
+  .bolsas h3 { margin-top: 1rem; font-size: 2.1rem; }
+  .bolsas p { font-size: 1.0625rem; }
+
+  .opiniones { padding-block: 6rem; }
+  .opiniones__grilla { grid-template-columns: 0.8fr 1.6fr; gap: 2.25rem clamp(3rem, 6vw, 6rem); }
+  .opiniones__foto { min-height: 34rem; border-radius: 1.5rem; }
+  .nota-google strong { font-size: 7rem; }
+  .estrellas { width: 10rem; }
+  .opiniones__citas { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .opiniones blockquote { padding: 2rem; }
+  .opiniones blockquote p { font-size: 1.25rem; }
+
+  .llegar { padding-block: 5rem; }
+  .llegar__grilla { grid-template-columns: 1fr 1.4fr; gap: clamp(3rem, 6vw, 6rem); align-items: center; }
+  .maneras { padding-block: 5rem; }
+  .pie { padding-top: var(--e5); }
+  .pie__grilla { grid-template-columns: 1.4fr auto auto auto auto; gap: clamp(1.75rem, 3vw, 4rem); }
+  .pie .logo { grid-column: auto; width: clamp(13rem, 21vw, 20rem); }
+}
+
+/* ---------- Efectos ----------
+   Los de Panpino: el hero se acerca y las tarjetas se enderezan al entrar.
+   En computador van atados al scroll y los mueve el navegador (CSS, fuera del hilo principal).
+   En celular y tablet corren una sola vez, al aparecer. Solo transform, scale, translate y opacity.
+   La clase .anima la pone sitio.js: si el script falla, todo se ve quieto y completo. */
+
+.sube, .sube-ya { display: block; overflow: clip; padding-block: 0.16em 0.2em; margin-block: -0.16em -0.2em; padding-right: 0.06em; }
+.sube > span, .sube-ya > span { display: block; transform-origin: 0 100%; }
+.lema .sube + .sube, .lema .sube-ya + .sube-ya { position: relative; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Al cargar */
+  .sube-ya > span { animation: sube 900ms var(--suave) both; }
+  .sube-ya:nth-child(2) > span { animation-delay: 90ms; }
+  .sube-ya:nth-child(3) > span { animation-delay: 160ms; }
+  .hero--inicio .hero__texto > :not(h1) { animation: llega 700ms 360ms var(--suave) both; }
+  .hero--inicio .hero__datos { animation-delay: 460ms; }
+  .hero--inicio .hero__foto img { animation: asentar 1600ms var(--suave) both; }
+
+  /* Al aparecer, una vez */
+  .anima .sube:not(.visto) > span { transform: translateY(112%) rotate(2.5deg); }
+  .sube > span { transition: transform 900ms var(--suave); }
+  .sube + .sube > span { transition-delay: 90ms; }
+  .sube + .sube + .sube > span { transition-delay: 170ms; }
+  .anima .entra:not(.visto) > .entra__marco { opacity: 0; transform: perspective(900px) translateY(48px) rotateX(16deg) scale(0.92); }
+  .entra__marco { transform-origin: 50% 0; transition: transform 850ms var(--suave), opacity 420ms ease-out; }
+  .entra:nth-child(2) > .entra__marco { transition-delay: 80ms; }
+  .entra:nth-child(3) > .entra__marco { transition-delay: 160ms; }
+  .entra:nth-child(4) > .entra__marco { transition-delay: 240ms; }
+  /* La taza se sirve capa por capa, y recién después aparecen los nombres */
+  .anima .barra-cafe__taza:not(.visto) .capa { transform: translateY(272px) scaleY(0) !important; }
+  .anima .barra-cafe__taza:not(.visto) .capa-texto { opacity: 0 !important; }
+  .barra-cafe__taza:not(.lista) .capa { transition-duration: 1100ms; }
+  .barra-cafe__taza:not(.lista) .capa:nth-child(3) { transition-delay: 160ms; }
+  .barra-cafe__taza:not(.lista) .capa:nth-child(4) { transition-delay: 320ms; }
+  .barra-cafe__taza:not(.lista) .capa-texto { transition-delay: 900ms; }
+  /* Estrellas de izquierda a derecha, y la barra del horario hasta la hora actual */
+  .estrellas { transition: transform 900ms 200ms var(--suave), opacity 500ms 200ms; transform-origin: 0 50%; }
+  .anima .nota-google:not(.visto) .estrellas { opacity: 0; transform: translateX(-1.5rem) scale(0.8); }
+  .nota-google strong { transition: transform 800ms var(--resorte), opacity 300ms; transform-origin: 0 100%; }
+  .anima .nota-google:not(.visto) strong { opacity: 0; transform: scale(0.5); }
+  .jornada__ahora { transition: transform 1400ms 200ms var(--suave); }
+  .anima .jornada:not(.visto) .jornada__ahora { transform: scaleX(0); }
+  /* La foto del local llega cerca y se aleja */
+  .hero--visita .hero__foto img { transition: transform 1800ms var(--suave); }
+  .anima .hero--visita:not(.visto) .hero__foto img { transform: scale(1.18); }
+  /* Cambiar de categoría: la foto se asienta y los platos entran en fila */
+  .capitulo__foto img { transition: scale 1100ms var(--suave); }
+  .js .capitulo:not(.activo) .capitulo__foto img { scale: 1.14; }
+  .capitulo.activo .platos li { animation: llega 520ms var(--suave) both; }
+  .capitulo.activo .platos li:nth-child(2) { animation-delay: 60ms; }
+  .capitulo.activo .platos li:nth-child(3) { animation-delay: 120ms; }
+  .capitulo.activo .platos li:nth-child(4) { animation-delay: 180ms; }
+}
+@keyframes sube { from { transform: translateY(112%) rotate(2.5deg); } }
+@keyframes llega { from { opacity: 0; transform: translateY(18px); } }
+@keyframes asentar { from { scale: 1.12; } }
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    /* El hero se acerca y el texto se va, como en Panpino */
+    .hero--inicio .hero__foto img { animation: asentar 1600ms var(--suave) both, acercar linear both; animation-timeline: auto, scroll(root); animation-range: normal, 0 100svh; }
+    .hero--inicio .hero__texto { animation: irse linear both; animation-timeline: scroll(root); animation-range: 12svh 62svh; }
+    .entra { view-timeline: --entra block; }
+    .entra > .entra__marco { animation: entra-mueve cubic-bezier(0.215, 0.61, 0.355, 1) both, entra-opaca linear both; animation-timeline: --entra, --entra; animation-range: cover 0% cover 42%, cover 0% cover 18%; transition: none; }
+    /* Las fotos se desplazan dentro de su marco */
+    .paneles { view-timeline: --paneles block; }
+    .capitulo__foto img { height: 116%; animation: deslizar linear both; animation-timeline: --paneles; }
+    .opiniones__foto { view-timeline: --opiniones block; }
+    .opiniones__foto img { height: 116%; animation: deslizar linear both; animation-timeline: --opiniones; }
+    .barra-cafe { view-timeline: --cafes block; }
+    .barra-cafe__taza { animation: flotar linear both; animation-timeline: --cafes; }
+    .hero--visita { view-timeline: --visita block; }
+    .hero--visita .hero__foto img, .anima .hero--visita:not(.visto) .hero__foto img { animation: alejar linear both; animation-timeline: --visita; transition: none; }
+  }
+}
+@keyframes acercar { to { transform: scale(1.14); } }
+@keyframes irse { to { opacity: 0; transform: translateY(-60px); } }
+@keyframes entra-mueve { from { transform: perspective(1000px) translateY(64px) rotateX(22deg) scale(0.86); } to { transform: none; } }
+@keyframes entra-opaca { from { opacity: 0; } to { opacity: 1; } }
+@keyframes deslizar { from { transform: translateY(0); } to { transform: translateY(-13.7%); } }
+@keyframes flotar { from { transform: translateY(50px); } to { transform: translateY(-50px); } }
+@keyframes alejar { from { transform: scale(1.3); } to { transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0s !important; }
+}

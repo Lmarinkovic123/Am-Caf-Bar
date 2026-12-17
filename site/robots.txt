@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ame-cafe-bar.vercel.app/sitemap.xml
