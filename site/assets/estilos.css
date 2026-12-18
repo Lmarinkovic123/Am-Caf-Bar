@@ -125,13 +125,21 @@ svg.relleno { fill: currentColor; stroke: none; }
 .con-hero .barra { color: var(--leche); }
 .barra__logo { transition: transform 280ms var(--resorte); }
 .barra__links { display: flex; gap: clamp(1.25rem, 2.4vw, 2.25rem); margin-right: auto; }
-.barra__links a { display: none; } /* celular y tablet: solo redes; el menú es el botón flotante */
+.barra__links a { display: none; } /* celular y tablet: solo Visitanos y las redes; el menú es el botón flotante */
 .barra__links a { padding: 0.5rem 0; background-position: 0 90%; font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 90% / 0 2px no-repeat; }
+.barra__links a[href$="visitanos.html"] { display: inline; }
 .barra__redes { display: flex; align-items: center; margin-right: -0.7rem; }
 .barra__redes a { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.9rem; height: 2.9rem; font-weight: 650; text-decoration: none; transition: transform 280ms var(--resorte); }
 .barra__redes svg { width: 1.6rem; }
 .barra__wa span { display: none; }
 .barra a:active { transform: scale(0.92); }
+@media (max-width: 400px) { /* teléfonos angostos: entran logo, Visitanos y las tres redes sin salirse */
+  .barra { gap: 0.75rem; }
+  .barra .logo { width: 5.25rem; }
+  .barra__links a { font-size: 0.9375rem; }
+  .barra__redes a { min-width: 2.5rem; }
+  .barra__redes svg { width: 1.45rem; }
+}
 @media (hover: hover) {
   .barra__links a:hover { background-size: 100% 2px; }
   .barra__logo:hover, .barra__redes a:hover { transform: scale(1.06); }
