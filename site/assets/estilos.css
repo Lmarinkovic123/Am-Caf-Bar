@@ -127,18 +127,27 @@ svg.relleno { fill: currentColor; stroke: none; }
 .barra__links { display: flex; gap: clamp(1.25rem, 2.4vw, 2.25rem); margin-right: auto; }
 .barra__links a { display: none; } /* celular y tablet: solo Visitanos y las redes; el menú es el botón flotante */
 .barra__links a { padding: 0.5rem 0; background-position: 0 90%; font-weight: 600; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 90% / 0 2px no-repeat; }
-.barra__links a[href$="visitanos.html"] { display: inline; }
+.barra__links a[href$="visitanos.html"], .barra__links .barra__inicio { display: inline; } /* celular y tablet: Inicio y Visitanos */
 .barra__redes { display: flex; align-items: center; margin-right: -0.7rem; }
 .barra__redes a { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 2.9rem; height: 2.9rem; font-weight: 650; text-decoration: none; transition: transform 280ms var(--resorte); }
 .barra__redes svg { width: 1.6rem; }
 .barra__wa span { display: none; }
 .barra a:active { transform: scale(0.92); }
-@media (max-width: 400px) { /* teléfonos angostos: entran logo, Visitanos y las tres redes sin salirse */
+@media (max-width: 440px) { /* teléfonos: entran logo, Inicio, Visitanos y las tres redes sin salirse */
   .barra { gap: 0.75rem; }
   .barra .logo { width: 5.25rem; }
   .barra__links a { font-size: 0.9375rem; }
   .barra__redes a { min-width: 2.5rem; }
   .barra__redes svg { width: 1.45rem; }
+  .barra__links { gap: 0.875rem; }
+}
+@media (max-width: 374px) { /* 320 a 374 px: un poco más justo para que entren Inicio y Visitanos */
+  .barra { gap: 0.5rem; padding-inline: 1rem; }
+  .barra .logo { width: 4.5rem; }
+  .barra__links { gap: 0.625rem; }
+  .barra__links a { font-size: 0.875rem; }
+  .barra__redes a { min-width: 2.25rem; }
+  .barra__redes svg { width: 1.35rem; }
 }
 @media (hover: hover) {
   .barra__links a:hover { background-size: 100% 2px; }
@@ -675,6 +684,7 @@ html.menu-abierto .menu-flotante {
   .con-hero:not(.bajado) .barra::before { opacity: 0; }
   .con-hero.bajado .barra { color: var(--espresso); }
   .barra__links a { display: inline; }
+  .barra__links .barra__inicio { display: none; } /* en computador el logo lleva al inicio */
   .barra__wa { margin-left: 0.5rem; padding-right: 0.5rem; }
   .barra__wa span { display: inline; }
   .barra .logo { width: 7.25rem; }
