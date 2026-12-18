@@ -245,6 +245,14 @@ html:not(.js) .opciones { display: none; }
 .llegar dt { font: italic 500 1.15rem/1.4 var(--f-cursiva); color: var(--cuero); }
 .llegar dd { max-width: 26em; font-size: 1.15rem; }
 .llegar dd a:hover, .llegar dd a:active { color: var(--cuero); }
+/* Visitanos: un bloque por local */
+.local + .local { border-top: 1px solid rgb(138 69 35 / 0.22); }
+.titulo sup { font-size: 0.45em; vertical-align: 0.9em; }
+.enlace-texto { text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.enlace-texto:hover, .enlace-texto:active { color: var(--cuero); }
+.pie address a { display: inline-block; margin-top: 0.4rem; font-weight: 650; text-underline-offset: 0.3em; }
+.pie address a:hover, .pie address a:active { color: var(--leche); text-decoration-color: var(--crema); }
+.barra__links a[aria-current] { background-size: 100% 2px; }
 .mapa-marco { position: relative; display: grid; overflow: hidden; border-radius: 1.25rem; background: var(--espuma); }
 .mapa-marco::before { content: "Cargando el mapa…"; grid-area: 1 / 1; place-self: center; color: var(--gris-cafe); font-weight: 600; }
 .mapa { position: relative; grid-area: 1 / 1; display: block; width: 100%; height: clamp(15rem, 40vh, 40rem); border: 0; }
@@ -713,6 +721,8 @@ html.menu-abierto .menu-flotante {
 
   .llegar { padding-block: 5rem; }
   .llegar__grilla { grid-template-columns: 1fr 1.4fr; gap: clamp(3rem, 6vw, 6rem); align-items: center; }
+  .local:nth-of-type(odd) .llegar__grilla { grid-template-columns: 1.4fr 1fr; }
+  .local:nth-of-type(odd) .llegar__datos { order: 2; }
   .maneras { padding-block: 5rem; }
   .pie { padding-top: var(--e5); }
   .pie__grilla { grid-template-columns: 1.4fr auto auto auto auto; gap: clamp(1.75rem, 3vw, 4rem); }

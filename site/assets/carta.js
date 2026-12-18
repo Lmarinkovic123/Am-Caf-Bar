@@ -83,7 +83,7 @@ const MENU = [
       { n:"Medialuna clásica con dulce de leche", p:"25" },
     ] },
 
-  { id:"sandwiches", nav:"Sándwiches", falta:"foto de sándwiches y hamburguesas", t:"Sándwiches |y| hamburguesas",
+  { id:"sandwiches", nav:"Sándwiches", t:"Sándwiches |y| hamburguesas",
     items:[
       { grupo:"Sándwiches y paninis" },
       { n:"Sándwich de lomito", p:"75", d:"Pan tipo francés, láminas de carne, jamón, queso, tomate y lechuga. No incluye papas fritas" },
@@ -99,7 +99,7 @@ const MENU = [
       { n:"Hamburguesa Tropical", p:"63", d:"Carne, queso mozzarella, lechuga, tomate y secreto de duraznos, servida con papas fritas" },
     ] },
 
-  { id:"ensaladas", nav:"Ensaladas y sopas", falta:"foto de ensaladas y sopas", t:"Ensaladas, sopas |y| piqueos",
+  { id:"ensaladas", nav:"Ensaladas y sopas", t:"Ensaladas, sopas |y| piqueos",
     items:[
       { grupo:"Ensaladas" },
       { n:"Ensalada caprese", p:"52", d:"Rodajas de tomate y queso búfala, bañados en aceite de oliva y aceto balsámico, con aceitunas deshidratadas" },
@@ -116,7 +116,7 @@ const MENU = [
       { n:"Milanesa picada doble", p:"110", d:"Milanesa doble picada, acompañada con tres salsas y papas fritas" },
     ] },
 
-  { id:"platos", nav:"Platos", falta:"foto de platos principales", t:"Platos principales",
+  { id:"platos", nav:"Platos", t:"Platos principales",
     items:[
       { grupo:"Carnes, pollo y trucha" },
       { n:"Tablita Amé", p:"170", d:"Bife de chorizo, matambre a la pizza, chorizo, pico de gallo, yuca, papas fritas y salsa de apio" },
@@ -156,7 +156,7 @@ const MENU = [
       { n:"Helado doble", p:"28" },
     ] },
 
-  { id:"bebidas", nav:"Bebidas", falta:"foto de bebidas sin alcohol", t:"Bebidas |sin| alcohol",
+  { id:"bebidas", nav:"Bebidas", t:"Bebidas |sin| alcohol",
     items:[
       { grupo:"De la casa" },
       { n:"Amé Santo", p:"55", d:"Jugo de piña, jugo de durazno, zumo de limón, zumo de naranja y granadina" },
@@ -200,7 +200,7 @@ const MENU = [
       { n:"1750 Tannat", p:"240", d:"Tannat de guarda" },
     ] },
 
-  { id:"cafe-grano", nav:"En grano", falta:"foto de las bolsas de café en grano", t:"Café |en| grano",
+  { id:"cafe-grano", nav:"En grano", t:"Café |en| grano",
     items:[
       { n:"Soñar", p:"100", d:"La acidez y dulzura de la manzana, con notas de uva y piña, y sabores sutiles a flor de café y miel" },
       { n:"Reír", p:"100", d:"Sutiles notas a jazmín y té verde, junto a la dulzura de la canela y la frutilla" },

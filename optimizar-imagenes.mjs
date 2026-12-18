@@ -12,19 +12,24 @@ const puppeteer = createRequire(join(ruta, '/'))('puppeteer');
 // [origen, nombre, anchos, recorte opcional { x, y, w, h } en px del original, desenfoque opcional (fracción del ancho)]
 const FOTOS = [
   ['cafe2.jpg', 'hero-cappuccino', [1639, 900]],
-  // La foto del local es de baja calidad: va apenas desenfocada (ronda 8: menos que antes) (el desenfoque queda en el archivo, no cuesta nada al teléfono)
-  ['lugar.jpg', 'terraza-ame', [1000, 600], null, 0.0025],
+  ['local-terraza-horizontal.jpg', 'terraza-ame', [1600, 900]],
   ['cafe.jpg', 'dos-cafes', [1080, 700]],
 ];
 // Carta: solo secciones con una foto que muestre lo que ofrecen (las demás llevan falta: en carta.js).
 // [sección, origen, recorte apaisado (panel y celular), recorte vertical (pantalla completa)], cada uno { x, y, w, h }
+// En computador la foto ocupa una columna de ~0,64 de proporción: los recortes nuevos usan esa medida, centrados en el producto.
 const r = (x, y, w, h) => ({ x, y, w, h });
 const CARTA = [
   ['cafe', 'cafe3.jpg', r(40, 1010, 1000, 600), r(0, 0, 1365, 1706)],
   ['desayunos', 'omellete.jpg', r(0, 700, 1560, 936), r(300, 0, 1550, 2048)],
-  ['empanadas', 'cafe2.jpg', r(700, 670, 939, 563), r(740, 380, 899, 1240)],
+  ['empanadas', 'medialuna.jpg', r(124, 400, 1800, 1080), r(390, 300, 1119, 1748)],
+  ['sandwiches', 'hamburguesa.jpg', r(60, 500, 1900, 1140), r(50, 0, 1310, 2048)],
+  ['ensaladas', 'ensalada.jpg', r(0, 250, 1638, 983), r(160, 0, 1310, 2048)],
+  ['platos', 'pique-macho.jpg', r(0, 420, 2048, 1229), r(345, 0, 1310, 2048)],
   ['postres', 'torta.jpg', r(440, 400, 1460, 876), r(560, 200, 1180, 1336)],
+  ['bebidas', 'bebida-sin-alcohol.jpg', r(0, 400, 1638, 983), r(535, 150, 1070, 1673)],
   ['cocteles', 'copa.jpg', r(300, 380, 1240, 744), r(230, 200, 1300, 1760)],
+  ['cafe-grano', 'bolsa-cafe-reir.jpg', r(0, 240, 800, 480), r(90, 175, 400, 625)],
 ];
 const LOGO = { x: 206, y: 400, w: 668, h: 280 };
 

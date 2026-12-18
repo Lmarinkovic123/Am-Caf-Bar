@@ -3,7 +3,7 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 
 /* ---------- Encabezado: en computador se vuelve sólido cuando el título de la portada llega a él ---------- */
 
-const portada = $(".hero--inicio h1 > :first-child");
+const portada = $(".hero h1 > :first-child");
 if (portada) {
   new IntersectionObserver(([e]) => document.body.classList.toggle("bajado", !e.isIntersecting), {
     rootMargin: "-260px 0px 200% 0px",
@@ -28,7 +28,8 @@ if (piezas.length) {
   piezas.forEach((p) => ver.observe(p));
 }
 
-/* ---------- Horario: hora de Bolivia (UTC-4 todo el año), de 7 a 23, todos los días ---------- */
+/* ---------- Horario de los dos Fidalga: hora de Bolivia (UTC-4 todo el año), de 7 a 23, todos los días.
+   Viru Viru abre las 24 horas: su estado va fijo en el HTML, sin data-estado ---------- */
 
 const ahora = new Date();
 const hora = (ahora.getUTCHours() + 20) % 24 + ahora.getUTCMinutes() / 60;
